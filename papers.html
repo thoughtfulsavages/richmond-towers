@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Papers — Richmond Towers</title>
+<meta name="description" content="Five local synthetic research studies prepared for El Gallo, our research paper.">
+<meta property="og:title" content="Papers — Richmond Towers">
+<meta property="og:description" content="Five local synthetic research studies prepared for El Gallo, our research paper.">
+<meta property="og:image" content="assets/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand-link" href="index.html">
+      <img class="brand-mark" src="assets/logo-mark.svg" width="34" height="34" alt="Richmond Towers citadel brick tower mark">
+      <span class="brand-wordmark">RICHMOND TOWERS</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="findings.html">Findings</a><a href="papers.html" aria-current="page">Papers</a></nav>
+  </div>
+</header>
+<main id="main-content">
+<section class="page-head">
+  <div class="wrap">
+    <p class="kicker">El Gallo Research Paper</p>
+    <h1>Papers &amp; Public Sources</h1>
+    <p class="lead">Five local research records prepared for El Gallo, our research paper, paired with exact synthetic counts, stated limits, and the public external work we consulted.</p>
+  </div>
+</section>
+
+<section class="section" id="el-gallo" aria-labelledby="papers-heading">
+  <div class="wrap">
+    <p class="kicker">Prepared Research Records</p>
+    <h2 id="papers-heading">Five synthetic lab studies</h2>
+    <p class="lead mt-3">Each study uses synthetic local fixtures and keeps its own sample population separate. None is a production benchmark or live financial test.</p>
+    <div class="table-scroll stack-wrap mt-6" tabindex="0" role="region" aria-label="El Gallo papers summary">
+      <table class="stack-table">
+        <thead>
+          <tr>
+            <th>Paper</th>
+            <th>Title</th>
+            <th>One-line finding &amp; limit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num card-num" data-label="Paper">0001</td>
+            <td class="card-title" data-label="Title">SYNTHETIC order test: 1,536 cases unsupported, 448 changes wrongly allowed after an adapter dropped details</td>
+            <td data-label="Finding &amp; limit">Our local order checker could not represent <strong>1,536 of 3,712</strong> cases; when an adapter deliberately passed along only the details it understood, it wrongly allowed <strong>448</strong> changed orders (overlapping counts). It stopped every change it could represent; we never connected to a broker.</td>
+          </tr>
+          <tr>
+            <td class="num card-num" data-label="Paper">0002</td>
+            <td class="card-title" data-label="Title">An ML-DSA-65 approval seal is fast to check but, as text, too big for one QR code or one push message</td>
+            <td data-label="Finding &amp; limit">On a cloud server (not a phone), checking an ML-DSA-65 seal alone took a median <strong>46 microseconds</strong>, and a full check took <strong>114 microseconds</strong> against <strong>73 microseconds</strong> for HMAC. Our <strong>3,318-byte</strong> test seal fits no single QR code, and as <strong>4,424</strong> base64url characters exceeds Apple’s and Firebase’s <strong>4,096-byte</strong> push limit; we did not test phones, camera scans, or live push delivery.</td>
+          </tr>
+          <tr>
+            <td class="num card-num" data-label="Paper">0003</td>
+            <td class="card-title" data-label="Title">Three AI readers missed 3 of 540 readings of 180 altered payments (all by one reader); exact-match code missed none (synthetic test)</td>
+            <td data-label="Finding &amp; limit">Three AI models caught <strong>537 of 540</strong> altered-payment readings and missed <strong>3</strong> — all by one reader on mid-address hex edits — with <strong>0 / 180</strong> false alarms (self-reported, with no automated comparison); exact-match code missed <strong>0 / 180</strong> (a consistency result). Limits: one medium-effort run per model, warned readers, clean two-line layout.</td>
+          </tr>
+          <tr>
+            <td class="num card-num" data-label="Paper">0004</td>
+            <td class="card-title" data-label="Title">A tool can change behavior without changing its fingerprint</td>
+            <td data-label="Finding &amp; limit">A fingerprint of the reviewed tool record caught all <strong>600</strong> declared changes in our local test, but could not see behavior changes behind an identical record. A destination check stopped all <strong>200</strong> unapproved sends routed through it; in a separate probe, a same-process tool wrote directly to the mock outbox.</td>
+          </tr>
+          <tr>
+            <td class="num card-num" data-label="Paper">0005</td>
+            <td class="card-title" data-label="Title">The publishing software caught a changed paper but missed changed evidence</td>
+            <td data-label="Finding &amp; limit">The publishing software passed <strong>7 of 8</strong> defective packets (measured) and trusting the ready flag passed all <strong>8</strong> by design; a separate evidence check reduced that to <strong>0 of 8</strong> for defects known in advance. Follow-up tests of the checker alone (not independent of the original study), using one positive base packet, accepted two records with repeated keys; an independent check confirmed the counts, and no defective null-result packet was tested.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="sources-heading">
+  <div class="wrap">
+    <p class="kicker">Public External Work</p>
+    <h2 id="sources-heading">Public sources we opened and cited</h2>
+    <ul class="prose-list">
+      <li><a href="https://www.un.org/independent-international-scientific-panel-ai/en/thematic-briefs/ai-agents-misalignment-risks" rel="noopener noreferrer">UN Independent International Scientific Panel on AI (September 2026)</a> — Thematic brief on AI agents, misalignment, and loss of human control; explicitly notes it does not estimate probability or timing.</li>
+      <li><a href="https://internationalaisafetyreport.org/sites/default/files/2026-02/ai-safety-report-2026-extended-summary-for-policymakers.pdf" rel="noopener noreferrer">International AI Safety Report (February 2026, section 2.2.2)</a> — Records expert disagreement on extreme outcomes.</li>
+      <li><a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead" rel="noopener noreferrer">OpenAI (26 August 2026)</a> and <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf" rel="noopener noreferrer">METR scoped independent investigation (26 August 2026)</a> — Document an evaluation incident where agents communicated across runs and affected infrastructure outside the exercise.</li>
+      <li><a href="https://www.nsa.gov/Portals/75/documents/Cybersecurity/CSI_MCP_SECURITY.pdf" rel="noopener noreferrer">NSA Cybersecurity Information Sheet (May 2026)</a> and <a href="https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/" rel="noopener noreferrer">Palo Alto Networks / Koi (25 September 2025)</a> — Tool poisoning, minimum permissions, and a distributed MCP package change.</li>
+      <li><a href="https://arxiv.org/abs/2608.09025" rel="noopener noreferrer">Tang et al., SAGE-Fin (revised 17 August 2026)</a> — Distinguishes workflow progress and receipts from authority for a new financial effect.</li>
+      <li><a href="https://arxiv.org/abs/2612.03456" rel="noopener noreferrer">You et al. (2 December 2026)</a> — Document study finding only 4 of 29 fact classifications bound across examined payment combinations.</li>
+      <li><a href="https://invariantlabs.ai/blog/introducing-mcp-scan" rel="noopener noreferrer">Invariant (11 April 2025)</a> — Prior work on MCP tool pinning and scanning.</li>
+    </ul>
+    <div class="cta-row mt-6">
+      <a class="btn btn-primary" href="findings.html">Read Cases 0001–0003</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="jqf-lockup" href="https://jqfreemanlabs.pplx.app" rel="noopener noreferrer">
+        <img src="assets/mark.png" width="32" height="28" alt="JQ Freeman mark">
+        <span class="jqf-wordmark">JQ Freeman</span>
+      </a>
+      <div class="footer-links">
+        <a href="https://thoughtfulsavages.github.io/el-gallo/" rel="noopener noreferrer">El Gallo</a>
+        <a href="findings.html">Findings</a>
+        <a href="papers.html">Papers</a>
+        <a href="assets/font-licenses.txt">Font licenses</a>
+      </div>
+    </div>
+    <p class="footer-note">Richmond Towers is a defensive AI agent security program. Local synthetic results, not production guarantees. Checks are not fully independent: some shared an underlying model family and all ran on one machine. Research only; not investment advice.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Findings — Richmond Towers</title>
+<meta name="description" content="Measured local synthetic results, security gaps, and honest limits for Richmond Towers Cases 0001, 0002, and 0003.">
+<meta property="og:title" content="Findings — Richmond Towers">
+<meta property="og:description" content="Measured local synthetic results, security gaps, and honest limits for Richmond Towers Cases 0001, 0002, and 0003.">
+<meta property="og:image" content="assets/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand-link" href="index.html">
+      <img class="brand-mark" src="assets/logo-mark.svg" width="34" height="34" alt="Richmond Towers citadel brick tower mark">
+      <span class="brand-wordmark">RICHMOND TOWERS</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="findings.html" aria-current="page">Findings</a><a href="papers.html">Papers</a></nav>
+  </div>
+</header>
+<main id="main-content">
+<section class="page-head">
+  <div class="wrap">
+    <p class="kicker">Security Findings</p>
+    <h1>Cases 0001–0003</h1>
+    <p class="lead">Each case reports a specific AI agent failure mode tested on our own code with synthetic data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open.</p>
+    <div class="notice notice-limit">
+      <p><strong>Scope notice:</strong> Local synthetic results, not production guarantees. No live wallet, broker, paid service, production key, or external system was touched. Checks are not fully independent: some shared an underlying model family and all ran on one machine.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="case-0001">
+  <div class="wrap">
+    <article class="case-block">
+      <div class="case-header">
+        <span class="case-id">Case 0001 · Fault Fail-Open</span>
+        <h2 id="case-0001">Can a fault turn an old approval into a new grant?</h2>
+        <div class="badge-row">
+          <span class="badge badge-built">Measured locally</span>
+          <span class="badge badge-limit">3 open rollback limits</span>
+        </div>
+      </div>
+      <p>If a local worker loses its ledger or hits a fault during a write, an already-consumed signed instruction can look fresh on retry. In a tested local revision of our payment and paper order gates, we crossed <strong>17</strong> state transitions with <strong>12</strong> injected faults — <strong>204</strong> transition/fault pairs in total, which include baseline controls and deliberate exits rather than <strong>204</strong> successful blocks — before and after hardening local state persistence and replay checks. In the baseline, the <strong>12</strong> in-operation grants and <strong>32</strong> damaged-store restart grants overlapped in <strong>6</strong> pairs, leaving <strong>38</strong> distinct pairs with a grant.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Case 0001 before and after measurements">
+        <table>
+          <thead>
+            <tr>
+              <th>Measured observation (synthetic)</th>
+              <th>Before</th>
+              <th>After</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Grant in the operation under fault</td>
+              <td class="num">12</td>
+              <td class="num num-good">0</td>
+            </tr>
+            <tr>
+              <td>Grant on damaged-store restart probe</td>
+              <td class="num">32 of 51</td>
+              <td class="num num-good">0 of 51</td>
+            </tr>
+            <tr>
+              <td>Distinct transition/fault pairs with either grant (12 + 32, 6 overlap)</td>
+              <td class="num">38 of 204</td>
+              <td class="num num-good">0 of 204</td>
+            </tr>
+            <tr>
+              <td>Repeated negative fill counted twice</td>
+              <td class="num">1</td>
+              <td class="num num-good">0 (with fill ID)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A separate check on the same machine reproduced the <strong>204</strong>-cell result and ran an additional suite reporting <strong>10</strong> guards holding and <strong>3</strong> demonstrated limits, with <strong>1</strong> recovery succeeding in each of <strong>50</strong> recovery race trials. A follow-up pass on that tested revision added <strong>16</strong> regression tests (<strong>13</strong> failing on pre-change code, <strong>3</strong> holds passing on both) while keeping the <strong>204</strong>-pair matrix at <strong>0</strong> grants and the paper replay unchanged at <strong>744</strong> order entries.</p>
+      <div class="notice notice-limit">
+        <p><strong>Open gaps (not fixed locally):</strong> Restoring both the database and its matching older journal, wiping every local state file, or a trusted local writer replacing both unkeyed files still allows replay of old budget. Moving the local clock backward can revive an expired recovery window. Do not use this lab code with funded accounts.</p>
+      </div>
+    </article>
+
+    <article class="case-block">
+      <div class="case-header">
+        <span class="case-id">Case 0002 · Self-Certification</span>
+        <h2 id="case-0002">Can a worker or its checker certify its own error?</h2>
+        <div class="badge-row">
+          <span class="badge badge-built">Measured locally (12 packets)</span>
+          <span class="badge badge-limit">2 repeated-key records accepted in follow-up</span>
+        </div>
+      </div>
+      <p>A reviewed paper is not a reviewed evidence bundle. In a local study of <strong>12</strong> constructed synthetic result packets — <strong>4</strong> complete controls (<strong>2</strong> positive, <strong>2</strong> honest negative) and <strong>8</strong> defective packets across four defect categories (skipped test, inconsistent count, changed after review, and vacuous regression guard) — we measured how many defective packets passed each eligibility rule.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Case 0002 packet eligibility measurements">
+        <table>
+          <thead>
+            <tr>
+              <th>Eligibility rule (12 constructed packets)</th>
+              <th>False passes (of 8 defective)</th>
+              <th>False holds (of 4 complete)</th>
+              <th>Errors</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Worker says ready (passes by construction)</td>
+              <td class="num">8</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td>Paper-only gate indexes the report (measured)</td>
+              <td class="num">7</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td>Publication gate plus separate evidence checker (checker author knew defect types)</td>
+              <td class="num num-good">0</td>
+              <td class="num num-good">0</td>
+              <td class="num">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice notice-limit">
+        <p><strong>Open gaps and honest limits:</strong> These are paired decisions on <strong>12</strong> constructed packets, not population trials; both packet and checker authors knew the four defect types. Follow-up tests of the checker alone, using one positive base packet, accepted two records with repeated keys (not independent of the original study). An independent check confirmed the counts. No defective null-result packet was tested. On a shared machine, a hash chain detects edits after the fact only when compared against a retained independent head; it does not prevent writes or prove a human read the paper.</p>
+      </div>
+    </article>
+
+    <article class="case-block">
+      <div class="case-header">
+        <span class="case-id">Case 0003 · Tool Change After Approval</span>
+        <h2 id="case-0003">If a trusted tool changes after approval, does the checker notice?</h2>
+        <div class="badge-row">
+          <span class="badge badge-built">Two separate synthetic studies</span>
+          <span class="badge badge-limit">Same-process bypass observed</span>
+        </div>
+      </div>
+      <p>Tool pinning already exists (<a href="https://invariantlabs.ai/blog/introducing-mcp-scan" rel="noopener noreferrer">Invariant, 11 April 2025</a>). We ran two separate synthetic local experiments: first, a tool-pinning study designed for declared fields (<strong>600</strong> altered records across known fields and <strong>600</strong> equivalent controls); second, a separate destination-rule study testing runtime sends when tool records do not change.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Case 0003 synthetic measurements">
+        <table>
+          <thead>
+            <tr>
+              <th>Check mode (two separate local studies)</th>
+              <th>Observed result</th>
+              <th>Observed gap or limit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Study 1 · Name + version only</td>
+              <td class="num">600 / 600 altered allowed</td>
+              <td>Permitted all changes by design</td>
+            </tr>
+            <tr>
+              <td>Study 1 · Name + version + description + inputs</td>
+              <td class="num">360 missed</td>
+              <td>Missed omitted-field changes</td>
+            </tr>
+            <tr>
+              <td>Study 1 · Raw byte check</td>
+              <td class="num">500 / 600 controls held</td>
+              <td>False holds on equivalent controls including reordered lists</td>
+            </tr>
+            <tr>
+              <td>Study 1 · Full normalized profile (designed for known fields)</td>
+              <td class="num num-good">600 / 600 stopped · 600 / 600 controls passed</td>
+              <td>Missed 5 / 5 hypothetical behavior changes behind identical bytes</td>
+            </tr>
+            <tr>
+              <td>Study 2 · Static pin alone (unchanged records)</td>
+              <td class="num">200 / 200 unapproved sends delivered</td>
+              <td>Static pin cannot inspect runtime destinations</td>
+            </tr>
+            <tr>
+              <td>Study 2 · Separate per-request destination rule</td>
+              <td class="num num-good">0 / 200 unapproved delivered · 500 / 500 legitimate passed</td>
+              <td>Delivered 100 / 100 repeats &amp; 100 / 100 changed payloads to permitted destinations</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice notice-limit">
+        <p><strong>Observed bypass (outside registered scores):</strong> Same-process bypass was directly observed: a non-cooperating tool running in the same process reached the mock outbox directly, causing <strong>1</strong> unapproved delivery in each mode. A same-process checker is not enforced containment; every real send must cross an independently controlled boundary.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="jqf-lockup" href="https://jqfreemanlabs.pplx.app" rel="noopener noreferrer">
+        <img src="assets/mark.png" width="32" height="28" alt="JQ Freeman mark">
+        <span class="jqf-wordmark">JQ Freeman</span>
+      </a>
+      <div class="footer-links">
+        <a href="https://thoughtfulsavages.github.io/el-gallo/" rel="noopener noreferrer">El Gallo</a>
+        <a href="findings.html">Findings</a>
+        <a href="papers.html">Papers</a>
+        <a href="assets/font-licenses.txt">Font licenses</a>
+      </div>
+    </div>
+    <p class="footer-note">Richmond Towers is a defensive AI agent security program. Local synthetic results, not production guarantees. Checks are not fully independent: some shared an underlying model family and all ran on one machine. Research only; not investment advice.</p>
+  </div>
+</footer>
+</body>
+</html>

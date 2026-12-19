@@ -1,0 +1,78 @@
+{
+  "csp": "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'",
+  "files": [
+    {
+      "path": "assets/apple-touch-icon.png",
+      "sha256": "1638a183f6392baa66027a826a92847b8da10fb4799685ac0283b78767a35c27"
+    },
+    {
+      "path": "assets/body.woff2",
+      "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e"
+    },
+    {
+      "path": "assets/favicon.png",
+      "sha256": "e55fc4d2dc571b0fb81f2e3874df9a09e73a5d5bf69e095e97dc0729edc891b0"
+    },
+    {
+      "path": "assets/favicon.svg",
+      "sha256": "a76e62ae56f3e23f10743aaef4e45dd4af61fb54884bbceac1e636dc3ea221ad"
+    },
+    {
+      "path": "assets/font-licenses.txt",
+      "sha256": "ba2f8167a18eea1495ec8988d54a91d4d5b79b4a62c6c4c25a006d34fe5df579"
+    },
+    {
+      "path": "assets/logo-lockup.svg",
+      "sha256": "5b64e2d529b9ebc973f4f334eef5aa9c993f86f5f093fa0123e29cce11d8e2fc"
+    },
+    {
+      "path": "assets/logo-mark.svg",
+      "sha256": "a8a38d43f7fc9359d11263af474b9b5fecc47fe7601f5efe32b8a2677473412e"
+    },
+    {
+      "path": "assets/logo-square-1024.png",
+      "sha256": "9c533537ef42f5408e07bf9045ab70ad813bf7f8c28662235e517e1347fb8e45"
+    },
+    {
+      "path": "assets/logo-wide.png",
+      "sha256": "b2445daddd9beaaff1fcac7ff3f558b2530f9969530eb17875ab6587ee8724cf"
+    },
+    {
+      "path": "assets/mark.png",
+      "sha256": "2e494f11c52b34146cee6cfef57312fab25c3c27d4f5daed0ea02982b7c1bc7a"
+    },
+    {
+      "path": "assets/michroma.woff2",
+      "sha256": "2afb6e4355bfd4e041c896153790bc0b9c6f0348306fb846aff0ea0246528281"
+    },
+    {
+      "path": "assets/mono.woff2",
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+    },
+    {
+      "path": "assets/og-image.png",
+      "sha256": "009f0cbd0a2fc6ff3f7d7ac922c4a1e298574e47bd5ff4d0ea8f27542835af55"
+    },
+    {
+      "path": "assets/orbit.woff2",
+      "sha256": "c4190aa7227a3dab35533fd6654beb28ed7a4d45da3c7fb928d3b638512bdda4"
+    },
+    {
+      "path": "findings.html",
+      "sha256": "c257f996581d075e59d3401df9737172f4febae517e9476186460104c30e40a7"
+    },
+    {
+      "path": "index.html",
+      "sha256": "475868aff5e76f026d50a0d23b868530265befc14994e2f49d3a5632d8efd887"
+    },
+    {
+      "path": "papers.html",
+      "sha256": "ad78e42c43474b230e097d0531d2b49e70be6116a52b66978874a7acd6c57492"
+    },
+    {
+      "path": "style.css",
+      "sha256": "116354e40301154b047b2c717b554f328305653fb60a05dde0a0295e8e7eb482"
+    }
+  ],
+  "site": "Richmond Towers"
+}
