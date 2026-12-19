@@ -2,6 +2,10 @@
   "csp": "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'",
   "files": [
     {
+      "path": "SECURITY.md",
+      "sha256": "e48359b7bc34992d271461023438c383940b368de3d9995261686712f9633cb9"
+    },
+    {
       "path": "assets/apple-touch-icon.png",
       "sha256": "1638a183f6392baa66027a826a92847b8da10fb4799685ac0283b78767a35c27"
     },
@@ -56,6 +60,10 @@
     {
       "path": "assets/orbit.woff2",
       "sha256": "c4190aa7227a3dab35533fd6654beb28ed7a4d45da3c7fb928d3b638512bdda4"
+    },
+    {
+      "path": "disclosure.html",
+      "sha256": "b0f65a7d659025b4a18bd2c298213a21845dc7228d520fd92df79738736fff8c"
     },
     {
       "path": "findings.html",
