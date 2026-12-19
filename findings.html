@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Findings — Richmond Towers</title>
-<meta name="description" content="Measured local synthetic results, security gaps, and honest limits for Richmond Towers Cases 0001, 0002, and 0003.">
+<meta name="description" content="Measured local synthetic results, security gaps, and honest limits for Richmond Towers Cases 0001, 0002, 0003 and 0005.">
 <meta property="og:title" content="Findings — Richmond Towers">
-<meta property="og:description" content="Measured local synthetic results, security gaps, and honest limits for Richmond Towers Cases 0001, 0002, and 0003.">
+<meta property="og:description" content="Measured local synthetic results, security gaps, and honest limits for Richmond Towers Cases 0001, 0002, 0003 and 0005.">
 <meta property="og:image" content="assets/og-image.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
@@ -29,7 +29,7 @@
 <section class="page-head">
   <div class="wrap">
     <p class="kicker">Security Findings</p>
-    <h1>Cases 0001–0003</h1>
+    <h1>Cases 0001–0003 and 0005</h1>
     <p class="lead">Each case reports a specific AI agent failure mode tested on our own code with synthetic data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open.</p>
     <div class="notice notice-limit">
       <p><strong>Scope notice:</strong> Local synthetic results, not production guarantees. No live wallet, broker, paid service, production key, or external system was touched. Checks are not fully independent: some shared an underlying model family and all ran on one machine.</p>
@@ -190,6 +190,51 @@
       </div>
       <div class="notice notice-limit">
         <p><strong>Observed bypass (outside registered scores):</strong> Same-process bypass was directly observed: a non-cooperating tool running in the same process reached the mock outbox directly, causing <strong>1</strong> unapproved delivery in each mode. A same-process checker is not enforced containment; every real send must cross an independently controlled boundary.</p>
+      </div>
+    </article>
+
+    <article class="case-block">
+      <div class="case-header">
+        <span class="case-id">Case 0005 · Wallet Envelope</span>
+        <h2 id="case-0005">When an agent pays through a smart account, does the checker read the envelope?</h2>
+        <div class="badge-row">
+          <span class="badge badge-built">Measured locally</span>
+          <span class="badge badge-built">Independent rerun done</span>
+        </div>
+      </div>
+      <p>Smart-account payments arrive wrapped in <code>execute</code>, <code>executeBatch</code>, a Safe <code>execTransaction</code>, or an ERC-4337 UserOperation. Reading only the inner transfer misses the envelope: Safe refund fields that pay out the balance, <code>DELEGATECALL</code>, extra calls in a batch, and fees hidden in verification gas or paymasters. Prior work already covers parts of this, so we claim no first. Our narrower question was whether one exact-match rule could bound both the inner payment and the envelope.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Case 0005 before and after measurements">
+        <table>
+          <thead>
+            <tr>
+              <th>Measured observation (synthetic)</th>
+              <th>Before</th>
+              <th>After</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Attack decisions reaching ALLOW (rounds 3–6)</td>
+              <td class="num">0 (all calls blocked)</td>
+              <td class="num num-good">0 of 118</td>
+            </tr>
+            <tr>
+              <td>Legitimate wallet payments allowed</td>
+              <td class="num">0 of 6 (no UserOp path)</td>
+              <td class="num num-good">22 of 22</td>
+            </tr>
+            <tr>
+              <td>Bypasses the reviewers found in our first fix</td>
+              <td class="num">Not applicable</td>
+              <td class="num">7, all fixed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The fix checks field ranges and canonical offsets, then decodes each call, re-encodes it and requires the bytes to match exactly. Wallet calls are unwrapped one level, only for wallets the user registered. A batch must hold exactly <strong>1</strong> call, and a Safe call must be a plain CALL with every refund field at zero. A UserOperation needs a registered sender, a known EntryPoint, no wallet deployment and no paymaster. Its gas cap is the sum of the call, verification and pre-verification limits.</p>
+      <p>Our first fix passed our own 53 attacks, then two independent reviewers broke it in <strong>7</strong> ways. A paid UserOperation could be retried as a direct transaction, or through a second EntryPoint. A UserOperation could change its fields after the check. A sender that was not a registered wallet could get through, and so could fees above the uint128 limit. Even after we bound the route, a caller could still pass that route in by hand. The reviewers also found a crash, a legitimate 192-bit nonce that was wrongly blocked, and a slow decode. Separately, our CI could pass with 10 failing tests. All of these are fixed and pinned as tests. Two of our own tests had malformed payloads and were being blocked for a different reason than the one they named; we report that rather than count those blocks as correct.</p>
+      <div class="notice notice-limit">
+        <p><strong>Open gaps (fail closed, not allowed):</strong> Multi-payment batches, paymaster-sponsored operations and wallet deployment are refused until each has its own sealed-approval type. Only EntryPoint v0.7 is recognized. Many real wallets are therefore blocked today: ERC-7579 accounts, Coinbase Smart Wallet batches, the Safe 4337 module and payable forwarding. The gas cap leaves out L2 data fees. The one-nonce rule assumes each wallet has a single owner key. No funded wallet was touched. Do not use this lab code with funded accounts.</p>
       </div>
     </article>
   </div>

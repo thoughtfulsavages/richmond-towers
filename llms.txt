@@ -1,0 +1,21 @@
+# Richmond Towers
+
+> AI agent security findings. Each case is tested on our own code with synthetic local data, reports exact counts, and states what remains unfixed. No live wallet, broker or production key was touched.
+
+## Findings
+
+- [Case 0001: Can a fault turn an old approval into a new grant?](https://towers.jqfreeman.com/findings.html#case-0001)
+- [Case 0002: Can a worker or its checker certify its own error?](https://towers.jqfreeman.com/findings.html#case-0002)
+- [Case 0003: If a trusted tool changes after approval, does the checker notice?](https://towers.jqfreeman.com/findings.html#case-0003)
+- [Case 0005: When an agent pays through a smart account, does the checker read the envelope?](https://towers.jqfreeman.com/findings.html#case-0005)
+
+## Plain-text copies
+
+- [Findings (Markdown)](https://towers.jqfreeman.com/findings.md)
+- [Findings index (JSON)](https://towers.jqfreeman.com/findings.json)
+- [Home (Markdown)](https://towers.jqfreeman.com/index.md)
+- [Papers (Markdown)](https://towers.jqfreeman.com/papers.md)
+
+## Integrity
+
+- [manifest.json](https://towers.jqfreeman.com/manifest.json): SHA-256 of every published file

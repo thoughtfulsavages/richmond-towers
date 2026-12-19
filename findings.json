@@ -1,0 +1,27 @@
+{
+  "site": "Richmond Towers",
+  "scope": "Local synthetic results on our own code; not production guarantees.",
+  "cases": [
+    {
+      "id": "0001",
+      "title": "Can a fault turn an old approval into a new grant?",
+      "url": "https://towers.jqfreeman.com/findings.html#case-0001"
+    },
+    {
+      "id": "0002",
+      "title": "Can a worker or its checker certify its own error?",
+      "url": "https://towers.jqfreeman.com/findings.html#case-0002"
+    },
+    {
+      "id": "0003",
+      "title": "If a trusted tool changes after approval, does the checker notice?",
+      "url": "https://towers.jqfreeman.com/findings.html#case-0003"
+    },
+    {
+      "id": "0005",
+      "title": "When an agent pays through a smart account, does the checker read the envelope?",
+      "url": "https://towers.jqfreeman.com/findings.html#case-0005"
+    }
+  ],
+  "text": "https://towers.jqfreeman.com/findings.md"
+}

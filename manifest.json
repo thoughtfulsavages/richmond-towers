@@ -2,14 +2,6 @@
   "csp": "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'",
   "files": [
     {
-      "path": ".well-known/security.txt",
-      "sha256": "aa99f3de1d740b343ade36525d8110157e79731b8bb0c5719bdb85ac1e3b4b29"
-    },
-    {
-      "path": "SECURITY.md",
-      "sha256": "e48359b7bc34992d271461023438c383940b368de3d9995261686712f9633cb9"
-    },
-    {
       "path": "assets/apple-touch-icon.png",
       "sha256": "1638a183f6392baa66027a826a92847b8da10fb4799685ac0283b78767a35c27"
     },
@@ -66,20 +58,36 @@
       "sha256": "c4190aa7227a3dab35533fd6654beb28ed7a4d45da3c7fb928d3b638512bdda4"
     },
     {
-      "path": "disclosure.html",
-      "sha256": "b0f65a7d659025b4a18bd2c298213a21845dc7228d520fd92df79738736fff8c"
+      "path": "findings.html",
+      "sha256": "b4eaa41c069be017bce1470024a532b74f091c7f8ed7212a3d9aab65e6c12d32"
     },
     {
-      "path": "findings.html",
-      "sha256": "aabbf0212f0a15306e85b6f8640238077b8b3bd79f61cda536f71446e3ccf4d8"
+      "path": "findings.json",
+      "sha256": "df505c1e9ab4da9405b78a3a6416ca64eaf1cd874e0cefc474b3805ae7803d48"
+    },
+    {
+      "path": "findings.md",
+      "sha256": "94410bae5978f817d4d1825f14045dd523317273d5589d4f0a582816be683071"
     },
     {
       "path": "index.html",
       "sha256": "ccbaf0de3ce94073bbe4c3ee330fda12c40999381e386c5b859745a106161ea1"
     },
     {
+      "path": "index.md",
+      "sha256": "1347694d026fb5a4bec9e11b9992fbe7d9c41373e964c29b93e26d7da0545847"
+    },
+    {
+      "path": "llms.txt",
+      "sha256": "2e783997ed461d0d073ac71397889a63eac9e670fe7677f90edd7ce312853034"
+    },
+    {
       "path": "papers.html",
-      "sha256": "671cd11288a81741095b58934afe3da2eaa7ca69d77701ba6e9c60be4cf64a66"
+      "sha256": "207a3a3a29a897063a088a99aeb0e9df9496905b4d50a9dd27aa418b382c8835"
+    },
+    {
+      "path": "papers.md",
+      "sha256": "819d8cbb1a95b031a4bb5cf0eb24951148d791fddaa03fcb5aa70c72ecd23739"
     },
     {
       "path": "style.css",
