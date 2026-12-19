@@ -2,6 +2,10 @@
   "csp": "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'",
   "files": [
     {
+      "path": ".well-known/security.txt",
+      "sha256": "aa99f3de1d740b343ade36525d8110157e79731b8bb0c5719bdb85ac1e3b4b29"
+    },
+    {
       "path": "SECURITY.md",
       "sha256": "e48359b7bc34992d271461023438c383940b368de3d9995261686712f9633cb9"
     },
@@ -66,6 +70,10 @@
       "sha256": "b0f65a7d659025b4a18bd2c298213a21845dc7228d520fd92df79738736fff8c"
     },
     {
+      "path": "disclosure.md",
+      "sha256": "05023320d039e8365739e2e1d2030c5d8e205b31af94a82c92b432f10fc192f0"
+    },
+    {
       "path": "findings.html",
       "sha256": "b4eaa41c069be017bce1470024a532b74f091c7f8ed7212a3d9aab65e6c12d32"
     },
@@ -87,7 +95,7 @@
     },
     {
       "path": "llms.txt",
-      "sha256": "2e783997ed461d0d073ac71397889a63eac9e670fe7677f90edd7ce312853034"
+      "sha256": "7b5fe86392d41362ca041bd181a5c8fe01173098a4132c390e3445438c41d0f6"
     },
     {
       "path": "papers.html",

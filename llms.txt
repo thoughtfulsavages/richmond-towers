@@ -16,6 +16,11 @@
 - [Home (Markdown)](https://towers.jqfreeman.com/index.md)
 - [Papers (Markdown)](https://towers.jqfreeman.com/papers.md)
 
+## Reporting a flaw
+
+- [Disclosure policy](https://towers.jqfreeman.com/disclosure.html)
+- [security.txt](https://towers.jqfreeman.com/.well-known/security.txt)
+
 ## Integrity
 
 - [manifest.json](https://towers.jqfreeman.com/manifest.json): SHA-256 of every published file
