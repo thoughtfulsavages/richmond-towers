@@ -59,15 +59,15 @@
     },
     {
       "path": "findings.html",
-      "sha256": "c257f996581d075e59d3401df9737172f4febae517e9476186460104c30e40a7"
+      "sha256": "2dd67c97f4f6c48c51e794a44c752842d24da8a2661573ef1dd66854d9a99d8b"
     },
     {
       "path": "index.html",
-      "sha256": "475868aff5e76f026d50a0d23b868530265befc14994e2f49d3a5632d8efd887"
+      "sha256": "d7de7648a0ba33399d71c7bf1bd04721ea86f686ac94fa468652c196d462417d"
     },
     {
       "path": "papers.html",
-      "sha256": "ad78e42c43474b230e097d0531d2b49e70be6116a52b66978874a7acd6c57492"
+      "sha256": "b0345675d5de1d06e282e858efb3c83f712f9cd7dc3534d1f5f69936659770cd"
     },
     {
       "path": "style.css",
