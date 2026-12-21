@@ -1,6 +1,6 @@
 {
   "site": "Richmond Towers",
-  "scope": "Local synthetic results on our own code; not production guarantees.",
+  "scope": "Results on our own code, synthetic unless marked as public data; not production guarantees.",
   "cases": [
     {
       "id": "0001",
@@ -21,6 +21,11 @@
       "id": "0005",
       "title": "When an agent pays through a smart account, does the checker read the envelope?",
       "url": "https://towers.jqfreeman.com/findings.html#case-0005"
+    },
+    {
+      "id": "0006",
+      "title": "Do real tool definitions change while the name stays the same?",
+      "url": "https://towers.jqfreeman.com/findings.html#case-0006"
     }
   ],
   "text": "https://towers.jqfreeman.com/findings.md"

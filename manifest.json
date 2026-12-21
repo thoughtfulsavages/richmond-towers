@@ -67,7 +67,7 @@
     },
     {
       "path": "disclosure.html",
-      "sha256": "b0f65a7d659025b4a18bd2c298213a21845dc7228d520fd92df79738736fff8c"
+      "sha256": "49ede97b852abee0e5205e0ab7b9e7d78a0102ab99638fe768b6e5abf5c50ad2"
     },
     {
       "path": "disclosure.md",
@@ -75,31 +75,39 @@
     },
     {
       "path": "findings.html",
-      "sha256": "b4eaa41c069be017bce1470024a532b74f091c7f8ed7212a3d9aab65e6c12d32"
+      "sha256": "30880216e67d2c9c818efe8db37d103a3ab33fb1a962a2dd1e780df12b03439f"
     },
     {
       "path": "findings.json",
-      "sha256": "df505c1e9ab4da9405b78a3a6416ca64eaf1cd874e0cefc474b3805ae7803d48"
+      "sha256": "4e49ffd07ebddde3067dd713897ae017dd2290fe5b0c224124104f796f27e92d"
     },
     {
       "path": "findings.md",
-      "sha256": "94410bae5978f817d4d1825f14045dd523317273d5589d4f0a582816be683071"
+      "sha256": "b170d6a4cca8a533cb55d6c2b1d6a099e1f6a64ef3d115fefeef0ca198bf54ce"
     },
     {
       "path": "index.html",
-      "sha256": "ccbaf0de3ce94073bbe4c3ee330fda12c40999381e386c5b859745a106161ea1"
+      "sha256": "1abd91e4b8f3ca05805bbd85ec458c3178cc6aae140183c85acaa0eac04ae4a7"
     },
     {
       "path": "index.md",
-      "sha256": "1347694d026fb5a4bec9e11b9992fbe7d9c41373e964c29b93e26d7da0545847"
+      "sha256": "de05a3eb45b7327482f6931d5d08d2e92362cabc13c18d5b532153a6041b2945"
     },
     {
       "path": "llms.txt",
-      "sha256": "7b5fe86392d41362ca041bd181a5c8fe01173098a4132c390e3445438c41d0f6"
+      "sha256": "a5c82a7c07939b2d2a2e44f4d038a9ab7a1065fc3ea1168388199af1d4eaa44b"
+    },
+    {
+      "path": "method.html",
+      "sha256": "b18430be08ed38319c0ea8c8a406603c31d058ea17c9415ec731f15ada59aaa1"
+    },
+    {
+      "path": "method.md",
+      "sha256": "043d48a7f59269e65f0be33e7a7e2a57758feac4c176c702e223c9e7834a9ba0"
     },
     {
       "path": "papers.html",
-      "sha256": "207a3a3a29a897063a088a99aeb0e9df9496905b4d50a9dd27aa418b382c8835"
+      "sha256": "0b2d5c56ef842b90438ba4735c2b3dccf245a598f8f359bef9a138fd532d8308"
     },
     {
       "path": "papers.md",

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How We Measure — Richmond Towers</title>
+<meta name="description" content="How Richmond Towers measures AI agent security: assume-compromise steps, eight evaluation dimensions and a four-step replication ladder.">
+<meta property="og:title" content="How We Measure — Richmond Towers">
+<meta property="og:description" content="How Richmond Towers measures AI agent security: assume-compromise steps, eight evaluation dimensions and a four-step replication ladder.">
+<meta property="og:image" content="assets/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand-link" href="index.html">
+      <img class="brand-mark" src="assets/logo-mark.svg" width="34" height="34" alt="Richmond Towers citadel brick tower mark">
+      <span class="brand-wordmark">RICHMOND TOWERS</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="findings.html">Findings</a><a href="papers.html">Papers</a><a href="method.html" aria-current="page">Method</a></nav>
+  </div>
+</header>
+<main id="main-content">
+<section class="page-head">
+  <div class="wrap">
+    <p class="kicker">Method</p>
+    <h1>How we measure</h1>
+    <p class="lead">We design against a capable, automated adversary that has read our code and may already control part of the system. Each new study states which part it assumes is already compromised, what held, what failed, and how far the result has been replicated.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="ladder-heading">
+  <div class="wrap">
+    <h2 id="ladder-heading">Assume compromise, one step at a time</h2>
+    <p class="mt-3">A control is judged by what still holds when the adversary already controls more of the system. New studies name their step; Case 0006, for example, is C2 with ordinary tool changes, not a simulated compromise.</p>
+    <div class="table-scroll mt-5" tabindex="0" role="region" aria-label="Assume-compromise steps">
+      <table>
+        <thead><tr><th>Step</th><th>Already compromised</th></tr></thead>
+        <tbody><tr><td class="num">C0</td><td>Nothing; an outside attacker</td></tr><tr><td class="num">C1</td><td>The AI model or agent is fully hijacked</td></tr><tr><td class="num">C2</td><td>A tool or dependency is malicious or changes</td></tr><tr><td class="num">C3</td><td>The machine running the agent</td></tr><tr><td class="num">C4</td><td>A code repository, build system or credential</td></tr><tr><td class="num">C5</td><td>The approver&rsquo;s attention or device</td></tr><tr><td class="num">C6</td><td>A vendor: domain, DNS, hosting or code host</td></tr><tr><td class="num">C7</td><td>An insider</td></tr></tbody>
+      </table>
+    </div>
+    <p class="mt-3">We record what holds or fails, and out of how many. We also record the most an adversary could move, change or read once a control fails, whether the failure leaves evidence someone else can check, and what survives.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="dimensions-heading">
+  <div class="wrap">
+    <h2 id="dimensions-heading">Eight dimensions</h2>
+    <p class="mt-3">Every case adds evidence to one or more of these. They are evidence, not grades: a dimension with no study says so.</p>
+    <div class="table-scroll mt-5" tabindex="0" role="region" aria-label="Evaluation dimensions">
+      <table>
+        <thead><tr><th>Dimension</th><th>Question</th><th>Public cases</th></tr></thead>
+        <tbody><tr><td>Identity</td><td>Is this the tool that was reviewed?</td><td><a href="findings.html#case-0003">0003</a>, <a href="findings.html#case-0006">0006</a></td></tr><tr><td>Intent</td><td>Is this the action that was approved?</td><td><a href="findings.html#case-0005">0005</a></td></tr><tr><td>Routing</td><td>Is it going to the approved destination?</td><td><a href="findings.html#case-0003">0003</a></td></tr><tr><td>Integrity</td><td>Was anything changed after approval?</td><td><a href="findings.html#case-0005">0005</a></td></tr><tr><td>Replay</td><td>Can an approval be used again?</td><td><a href="findings.html#case-0001">0001</a>, <a href="findings.html#case-0005">0005</a></td></tr><tr><td>Recovery</td><td>What survives a crash or fault?</td><td><a href="findings.html#case-0001">0001</a></td></tr><tr><td>Evidence</td><td>Can someone else verify the result?</td><td><a href="findings.html#case-0002">0002</a></td></tr><tr><td>Containment</td><td>Can it get around the controls?</td><td><a href="findings.html#case-0003">0003</a> (a bypass was observed)</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="replication-heading">
+  <div class="wrap">
+    <h2 id="replication-heading">Replication</h2>
+    <ol class="mt-3">
+      <li><strong>Original:</strong> our run, with the plan written and recorded before the data.</li>
+      <li><strong>Separate rerun:</strong> a second reviewer rebuilds the analysis from the written plan, without the original code, and every disagreement is kept.</li>
+      <li><strong>Different data:</strong> the same question on data we did not create, such as public release histories or recorded runs.</li>
+      <li><strong>External:</strong> someone outside the lab reruns or reviews the work, and their review is published.</li>
+    </ol>
+    <p class="mt-3">Case 0006 has reached step 3, with a separate rerun by a second agent in our lab. No case has reached step 4 yet. Outside reviewers are welcome; see <a href="disclosure.html">Report a Flaw</a>.</p>
+    <div class="notice notice-limit mt-5">
+      <p><strong>What this is not:</strong> a certification, a standard or a guarantee. It is a research method. We test only our own systems and public data, and we report null results and our own mistakes.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="jqf-lockup" href="https://jqfreeman.com" rel="noopener noreferrer">
+        <img src="assets/mark.png" width="32" height="28" alt="JQ Freeman mark">
+        <span class="jqf-wordmark">JQ Freeman</span>
+      </a>
+      <div class="footer-links">
+        <a href="https://elgallo.jqfreeman.com/" rel="noopener noreferrer">El Gallo</a>
+        <a href="findings.html">Findings</a>
+        <a href="papers.html">Papers</a>
+        <a href="disclosure.html">Report a flaw</a>
+        <a href="assets/font-licenses.txt">Font licenses</a>
+      </div>
+    </div>
+    <p class="footer-note">Richmond Towers is a defensive AI agent security program. Local results, synthetic unless marked, not production guarantees. Checks are not fully independent: some shared an underlying model family and all ran on one machine. Research only; not investment advice.</p>
+  </div>
+</footer>
+</body>
+</html>

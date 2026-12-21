@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Findings — Richmond Towers</title>
-<meta name="description" content="Measured local synthetic results, security gaps, and honest limits for Richmond Towers Cases 0001, 0002, 0003 and 0005.">
+<meta name="description" content="Measured results, security gaps, and honest limits for Richmond Towers Cases 0001, 0002, 0003, 0005 and 0006.">
 <meta property="og:title" content="Findings — Richmond Towers">
-<meta property="og:description" content="Measured local synthetic results, security gaps, and honest limits for Richmond Towers Cases 0001, 0002, 0003 and 0005.">
+<meta property="og:description" content="Measured results, security gaps, and honest limits for Richmond Towers Cases 0001, 0002, 0003, 0005 and 0006.">
 <meta property="og:image" content="assets/og-image.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
@@ -22,17 +22,17 @@
       <img class="brand-mark" src="assets/logo-mark.svg" width="34" height="34" alt="Richmond Towers citadel brick tower mark">
       <span class="brand-wordmark">RICHMOND TOWERS</span>
     </a>
-    <nav class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="findings.html" aria-current="page">Findings</a><a href="papers.html">Papers</a></nav>
+    <nav class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="findings.html" aria-current="page">Findings</a><a href="papers.html">Papers</a><a href="method.html">Method</a></nav>
   </div>
 </header>
 <main id="main-content">
 <section class="page-head">
   <div class="wrap">
     <p class="kicker">Security Findings</p>
-    <h1>Cases 0001–0003 and 0005</h1>
-    <p class="lead">Each case reports a specific AI agent failure mode tested on our own code with synthetic data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open.</p>
+    <h1>Cases 0001–0003, 0005 and 0006</h1>
+    <p class="lead">Each case reports a specific AI agent failure mode, tested on our own code with synthetic data or measured on public data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open.</p>
     <div class="notice notice-limit">
-      <p><strong>Scope notice:</strong> Local synthetic results, not production guarantees. No live wallet, broker, paid service, production key, or external system was touched. Checks are not fully independent: some shared an underlying model family and all ran on one machine.</p>
+      <p><strong>Scope notice:</strong> Local results, synthetic unless marked as public data, not production guarantees. No live wallet, broker, paid service, production key, or outside system was tested or changed; Case 0006 read public files only. Checks are not fully independent: some shared an underlying model family and all ran on one machine.</p>
     </div>
   </div>
 </section>
@@ -199,7 +199,7 @@
         <h2 id="case-0005">When an agent pays through a smart account, does the checker read the envelope?</h2>
         <div class="badge-row">
           <span class="badge badge-built">Measured locally</span>
-          <span class="badge badge-built">Independent rerun done</span>
+          <span class="badge badge-built">Separate rerun done</span>
         </div>
       </div>
       <p>Smart-account payments arrive wrapped in <code>execute</code>, <code>executeBatch</code>, a Safe <code>execTransaction</code>, or an ERC-4337 UserOperation. Reading only the inner transfer misses the envelope: Safe refund fields that pay out the balance, <code>DELEGATECALL</code>, extra calls in a batch, and fees hidden in verification gas or paymasters. Prior work already covers parts of this, so we claim no first. Our narrower question was whether one exact-match rule could bound both the inner payment and the envelope.</p>
@@ -237,6 +237,59 @@
         <p><strong>Open gaps (fail closed, not allowed):</strong> Multi-payment batches, paymaster-sponsored operations and wallet deployment are refused until each has its own sealed-approval type. Only EntryPoint v0.7 is recognized. Many real wallets are therefore blocked today: ERC-7579 accounts, Coinbase Smart Wallet batches, the Safe 4337 module and payable forwarding. The gas cap leaves out L2 data fees. The one-nonce rule assumes each wallet has a single owner key. No funded wallet was touched. Do not use this lab code with funded accounts.</p>
       </div>
     </article>
+
+    <article class="case-block">
+      <div class="case-header">
+        <span class="case-id">Case 0006 · Tool Drift in Public Releases</span>
+        <h2 id="case-0006">Do real tool definitions change while the name stays the same?</h2>
+        <div class="badge-row">
+          <span class="badge badge-built">Measured on public data</span>
+          <span class="badge badge-built">Separate rerun done</span>
+        </div>
+      </div>
+      <p>Case 0003 asked this on synthetic records we wrote. This case asks it on data we did not write: the public release history of GitHub&rsquo;s MCP server (<code>github/github-mcp-server</code>, MIT licence), 78 releases from v0.5.0 to v2.4.1, using the tool-definition snapshots the project keeps for its own tests. We read only those JSON files. We did not build, run or contact the server. The plan was written and recorded before we read any snapshot contents. Pinning tools is known practice, so we claim no first.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Case 0006 measurements">
+        <table>
+          <thead>
+            <tr>
+              <th>Measured observation (public data)</th>
+              <th>Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tool definitions present in two consecutive releases</td>
+              <td class="num">7,228</td>
+            </tr>
+            <tr>
+              <td>Changed while the tool name stayed the same</td>
+              <td class="num">441 (6.1%)</td>
+            </tr>
+            <tr>
+              <td>Missed by approving a tool&rsquo;s name once</td>
+              <td class="num">441 of 441</td>
+            </tr>
+            <tr>
+              <td>Re-reviews with no change to the canonical definition, if every server version is re-approved</td>
+              <td class="num">6,787 of 7,228</td>
+            </tr>
+            <tr>
+              <td>Missed by hashing name, description and input schema</td>
+              <td class="num">232 of 441</td>
+            </tr>
+            <tr>
+              <td>Missed by hashing the whole canonical definition</td>
+              <td class="num num-good">0 of 441</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The narrower hash misses changes to annotations, output schemas, icons and metadata. 140 changes touched annotations alone. Annotations can matter because a client may use them when deciding which tools run without asking; we measured the declared hints, not how any client uses them. The MCP specification calls them hints and says clients should not rely on them from untrusted servers (<a href="https://modelcontextprotocol.io/specification/2025-06-18/schema" rel="noopener noreferrer">MCP schema, ToolAnnotations</a>). Read with the specification&rsquo;s defaults, an after-the-fact reading that was not in our plan, three tools lowered their declared risk under the same name: their destructive hint went from the default true to false.</p>
+      <p>A second agent in our lab rebuilt the analysis from the written plan and our recorded counting fix, without our code. All counts matched except one sub-count (other schema changes, 81 against 99). Its reading was the right one, and we adopted it. It also found a blind spot: a tool can gain a new action under the same name, for example a new allowed value for a method field, and our security flags did not cover that. The whole-definition hash still catches it.</p>
+      <div class="notice notice-limit">
+        <p><strong>Limits:</strong> One server from one publisher. We assume its changes are ordinary releases; a deliberate attacker may change tools differently. The snapshots are the project&rsquo;s test fixtures, which are close to but not proven identical to what a running server returns. No package or dependency fingerprints were tested, and the study looks at releases only, not individual commits. Our first run keyed tools by their name field, so files sharing a name, such as toolset variants and output-only snapshots, replaced each other. We caught this before reporting; the corrected run keys each snapshot by file name and skips output-only files. In the terms of our method, this is step C2 with ordinary tool changes, not a simulated compromise.</p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -256,7 +309,7 @@
         <a href="assets/font-licenses.txt">Font licenses</a>
       </div>
     </div>
-    <p class="footer-note">Richmond Towers is a defensive AI agent security program. Local synthetic results, not production guarantees. Checks are not fully independent: some shared an underlying model family and all ran on one machine. Research only; not investment advice.</p>
+    <p class="footer-note">Richmond Towers is a defensive AI agent security program. Local results, synthetic unless marked, not production guarantees. Checks are not fully independent: some shared an underlying model family and all ran on one machine. Research only; not investment advice.</p>
   </div>
 </footer>
 </body>

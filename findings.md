@@ -1,10 +1,10 @@
 Security Findings 
 
-# Cases 0001–0003 and 0005 
+# Cases 0001–0003, 0005 and 0006 
 
-Each case reports a specific AI agent failure mode tested on our own code with synthetic data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open. 
+Each case reports a specific AI agent failure mode, tested on our own code with synthetic data or measured on public data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open. 
 
-Scope notice: Local synthetic results, not production guarantees. No live wallet, broker, paid service, production key, or external system was touched. Checks are not fully independent: some shared an underlying model family and all ran on one machine. 
+Scope notice: Local results, synthetic unless marked as public data, not production guarantees. No live wallet, broker, paid service, production key, or outside system was tested or changed; Case 0006 read public files only. Checks are not fully independent: some shared an underlying model family and all ran on one machine. 
 
 Case 0001 · Fault Fail-Open 
 ## Can a fault turn an old approval into a new grant? 
@@ -70,7 +70,7 @@ Observed bypass (outside registered scores): Same-process bypass was directly ob
 Case 0005 · Wallet Envelope 
 ## When an agent pays through a smart account, does the checker read the envelope? 
 
-Measured locally Independent rerun done 
+Measured locally Separate rerun done 
 
 Smart-account payments arrive wrapped in execute , executeBatch , a Safe execTransaction , or an ERC-4337 UserOperation. Reading only the inner transfer misses the envelope: Safe refund fields that pay out the balance, DELEGATECALL , extra calls in a batch, and fees hidden in verification gas or paymasters. Prior work already covers parts of this, so we claim no first. Our narrower question was whether one exact-match rule could bound both the inner payment and the envelope. 
 
@@ -86,4 +86,31 @@ The fix checks field ranges and canonical offsets, then decodes each call, re-en
 
 Our first fix passed our own 53 attacks, then two independent reviewers broke it in 7 ways. A paid UserOperation could be retried as a direct transaction, or through a second EntryPoint. A UserOperation could change its fields after the check. A sender that was not a registered wallet could get through, and so could fees above the uint128 limit. Even after we bound the route, a caller could still pass that route in by hand. The reviewers also found a crash, a legitimate 192-bit nonce that was wrongly blocked, and a slow decode. Separately, our CI could pass with 10 failing tests. All of these are fixed and pinned as tests. Two of our own tests had malformed payloads and were being blocked for a different reason than the one they named; we report that rather than count those blocks as correct. 
 
-Open gaps (fail closed, not allowed): Multi-payment batches, paymaster-sponsored operations and wallet deployment are refused until each has its own sealed-approval type. Only EntryPoint v0.7 is recognized. Many real wallets are therefore blocked today: ERC-7579 accounts, Coinbase Smart Wallet batches, the Safe 4337 module and payable forwarding. The gas cap leaves out L2 data fees. The one-nonce rule assumes each wallet has a single owner key. No funded wallet was touched. Do not use this lab code with funded accounts.
+Open gaps (fail closed, not allowed): Multi-payment batches, paymaster-sponsored operations and wallet deployment are refused until each has its own sealed-approval type. Only EntryPoint v0.7 is recognized. Many real wallets are therefore blocked today: ERC-7579 accounts, Coinbase Smart Wallet batches, the Safe 4337 module and payable forwarding. The gas cap leaves out L2 data fees. The one-nonce rule assumes each wallet has a single owner key. No funded wallet was touched. Do not use this lab code with funded accounts. 
+
+Case 0006 · Tool Drift in Public Releases 
+## Do real tool definitions change while the name stays the same? 
+
+Measured on public data Separate rerun done 
+
+Case 0003 asked this on synthetic records we wrote. This case asks it on data we did not write: the public release history of GitHub’s MCP server ( github/github-mcp-server , MIT licence), 78 releases from v0.5.0 to v2.4.1, using the tool-definition snapshots the project keeps for its own tests. We read only those JSON files. We did not build, run or contact the server. The plan was written and recorded before we read any snapshot contents. Pinning tools is known practice, so we claim no first. 
+
+ | Measured observation (public data)  | Count 
+
+ | Tool definitions present in two consecutive releases  | 7,228 
+
+ | Changed while the tool name stayed the same  | 441 (6.1%) 
+
+ | Missed by approving a tool’s name once  | 441 of 441 
+
+ | Re-reviews with no change to the canonical definition, if every server version is re-approved  | 6,787 of 7,228 
+
+ | Missed by hashing name, description and input schema  | 232 of 441 
+
+ | Missed by hashing the whole canonical definition  | 0 of 441 
+
+The narrower hash misses changes to annotations, output schemas, icons and metadata. 140 changes touched annotations alone. Annotations can matter because a client may use them when deciding which tools run without asking; we measured the declared hints, not how any client uses them. The MCP specification calls them hints and says clients should not rely on them from untrusted servers ( MCP schema, ToolAnnotations ). Read with the specification’s defaults, an after-the-fact reading that was not in our plan, three tools lowered their declared risk under the same name: their destructive hint went from the default true to false. 
+
+A second agent in our lab rebuilt the analysis from the written plan and our recorded counting fix, without our code. All counts matched except one sub-count (other schema changes, 81 against 99). Its reading was the right one, and we adopted it. It also found a blind spot: a tool can gain a new action under the same name, for example a new allowed value for a method field, and our security flags did not cover that. The whole-definition hash still catches it. 
+
+Limits: One server from one publisher. We assume its changes are ordinary releases; a deliberate attacker may change tools differently. The snapshots are the project’s test fixtures, which are close to but not proven identical to what a running server returns. No package or dependency fingerprints were tested, and the study looks at releases only, not individual commits. Our first run keyed tools by their name field, so files sharing a name, such as toolset variants and output-only snapshots, replaced each other. We caught this before reporting; the corrected run keys each snapshot by file name and skips output-only files. In the terms of our method, this is step C2 with ordinary tool changes, not a simulated compromise.

@@ -2,7 +2,7 @@ AI Agent Security
 
 # Find the failure. Prove it safely. Fix it in code. 
 
-Richmond Towers tests predicted AI agent failure modes on our own code using synthetic local data, reports exact counts, and states what remains unfixed. 
+Richmond Towers tests predicted AI agent failure modes on our own code using synthetic local data and, where possible, public real-world data. We report exact counts and state what remains unfixed. 
 
 Read Security Findings View El Gallo Papers 
 
@@ -14,17 +14,17 @@ Data Synthetic local
 
 Scripts No scripts on this site 
 
-Scope Local synthetic results, not production guarantees 
+Scope Local and public-data results, not production guarantees 
 
 Scope & Limits 
 
-## Local synthetic results, not production guarantees 
+## Local results, not production guarantees 
 
-Every study here tests predicted AI agent failures on our own code using synthetic data, never on live accounts or external systems. Our checks are not fully independent: some shared an underlying model family and all ran on one machine. 
+Every study here tests predicted AI agent failures on our own code using synthetic data, or measures them on public data. None touches live accounts or tests outside systems. Our checks are not fully independent: some shared an underlying model family and all ran on one machine. 
 
 Bounded Lab Measurements 
 
-## Findings on synthetic local fixtures 
+## Findings on synthetic fixtures and public data 
 
 Every number below comes from recorded local experiments on our own software. None is a production guarantee or a live financial test. 
 

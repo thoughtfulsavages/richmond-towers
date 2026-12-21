@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>AI Agent Security — Richmond Towers</title>
-<meta name="description" content="Richmond Towers tests predicted AI agent failure modes on our own code using synthetic local data, reports exact counts, and states what remains unfixed.">
+<meta name="description" content="Richmond Towers tests predicted AI agent failure modes on our own code using synthetic local data, and measures them on public data, reporting exact counts and what remains unfixed.">
 <meta property="og:title" content="AI Agent Security — Richmond Towers">
-<meta property="og:description" content="Richmond Towers tests predicted AI agent failure modes on our own code using synthetic local data, reports exact counts, and states what remains unfixed.">
+<meta property="og:description" content="Richmond Towers tests predicted AI agent failure modes on our own code using synthetic local data, and measures them on public data, reporting exact counts and what remains unfixed.">
 <meta property="og:image" content="assets/og-image.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
@@ -22,7 +22,7 @@
       <img class="brand-mark" src="assets/logo-mark.svg" width="34" height="34" alt="Richmond Towers citadel brick tower mark">
       <span class="brand-wordmark">RICHMOND TOWERS</span>
     </a>
-    <nav class="site-nav" aria-label="Primary"><a href="index.html" aria-current="page">Home</a><a href="findings.html">Findings</a><a href="papers.html">Papers</a></nav>
+    <nav class="site-nav" aria-label="Primary"><a href="index.html" aria-current="page">Home</a><a href="findings.html">Findings</a><a href="papers.html">Papers</a><a href="method.html">Method</a></nav>
   </div>
 </header>
 <main id="main-content">
@@ -31,7 +31,7 @@
     <div>
       <p class="kicker">AI Agent Security</p>
       <h1><span class="hero-line">Find the failure.</span><span class="hero-line">Prove it safely.</span><span class="hero-line">Fix it in code.</span></h1>
-      <p class="lead">Richmond Towers tests predicted AI agent failure modes on our own code using synthetic local data, reports exact counts, and states what remains unfixed.</p>
+      <p class="lead">Richmond Towers tests predicted AI agent failure modes on our own code using synthetic local data and, where possible, public real-world data. We report exact counts and state what remains unfixed.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="findings.html">Read Security Findings</a>
         <a class="btn" href="papers.html">View El Gallo Papers</a>
@@ -55,7 +55,7 @@
         </div>
         <div class="plate-meta-wide">
           <dt>Scope</dt>
-          <dd>Local synthetic results, not production guarantees</dd>
+          <dd>Local and public-data results, not production guarantees</dd>
         </div>
       </dl>
     </aside>
@@ -65,15 +65,15 @@
 <section class="section" aria-labelledby="scope-heading">
   <div class="wrap">
     <p class="kicker">Scope &amp; Limits</p>
-    <h2 id="scope-heading">Local synthetic results, not production guarantees</h2>
-    <p class="lead mt-3">Every study here tests predicted AI agent failures on our own code using synthetic data, never on live accounts or external systems. Our checks are not fully independent: some shared an underlying model family and all ran on one machine.</p>
+    <h2 id="scope-heading">Local results, not production guarantees</h2>
+    <p class="lead mt-3">Every study here tests predicted AI agent failures on our own code using synthetic data, or measures them on public data. None touches live accounts or tests outside systems. Our checks are not fully independent: some shared an underlying model family and all ran on one machine.</p>
   </div>
 </section>
 
 <section class="section" aria-labelledby="measured-heading">
   <div class="wrap">
     <p class="kicker">Bounded Lab Measurements</p>
-    <h2 id="measured-heading">Findings on synthetic local fixtures</h2>
+    <h2 id="measured-heading">Findings on synthetic fixtures and public data</h2>
     <p class="lead mt-3">Every number below comes from recorded local experiments on our own software. None is a production guarantee or a live financial test.</p>
     <div class="metric-grid">
       <article class="metric-card">
@@ -155,7 +155,7 @@
         <a href="assets/font-licenses.txt">Font licenses</a>
       </div>
     </div>
-    <p class="footer-note">Richmond Towers is a defensive AI agent security program. Local synthetic results, not production guarantees. Checks are not fully independent: some shared an underlying model family and all ran on one machine. Research only; not investment advice.</p>
+    <p class="footer-note">Richmond Towers is a defensive AI agent security program. Local results, synthetic unless marked, not production guarantees. Checks are not fully independent: some shared an underlying model family and all ran on one machine. Research only; not investment advice.</p>
   </div>
 </footer>
 </body>
