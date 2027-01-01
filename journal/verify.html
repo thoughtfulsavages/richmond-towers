@@ -28,7 +28,7 @@
 <nav class="wrap journal-tabs" aria-label="Journal"><a href="index.html">Latest</a><a href="archive.html">Archive</a><a href="forecasts.html">Forecasts</a><a href="how.html" aria-current="page">How it works</a><a href="status.html">Status</a></nav>
 <section class="section"><div class="wrap note-body prose"><h1>Check the log yourself</h1>
 <p class="lead mt-3">Every note, forecast, result and correction is one line in a public log. Each line carries the fingerprint of the line before it, so a later edit breaks the chain.</p>
-<p class="mt-5">Current log fingerprint:<br><code>f92498cd216448138d896757fa38f641f5e556b58a95981f1be6905e2d5e01bf</code></p>
+<p class="mt-5">Current log fingerprint:<br><code>da70a470e432f005d42a164f5f7362b9ba86a6589124717658dba3e4f699b32a</code></p>
 <ol class="prose-list"><li>Save that fingerprint somewhere we cannot change, with today's date. Download <a href="claims.jsonl">the log</a>.</li>
 <li>Start with a fingerprint of 64 zeros. Read each line as a JSON object and check that <code>previous</code> equals the last fingerprint.</li>
 <li>Remove <code>hash</code>. Write the rest in Python as <code>json.dumps(line, sort_keys=True, separators=(",", ":"))</code> and take the SHA-256. It must equal the <code>hash</code> you removed. That is the next fingerprint.</li>
