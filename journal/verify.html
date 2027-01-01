@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Check the log — Richmond Towers Journal</title>
+<meta name="description" content="Code reads public security records three times a day and writes a short note when something changes. Each note says what it means for an AI agent that handles money.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../journal.css">
+<link rel="alternate" type="application/atom+xml" title="Richmond Towers Journal" href="atom.xml">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand-link" href="../index.html">
+      <img class="brand-mark" src="../assets/logo-mark.svg" width="34" height="34" alt="Richmond Towers citadel brick tower mark">
+      <span class="brand-wordmark">RICHMOND TOWERS</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary"><a href="../index.html">Home</a><a href="../findings.html">Findings</a><a href="../papers.html">Papers</a><a href="../method.html">Method</a><a href="index.html" aria-current="page">Journal</a></nav>
+  </div>
+</header>
+<main id="main-content">
+<nav class="wrap journal-tabs" aria-label="Journal"><a href="index.html">Latest</a><a href="archive.html">Archive</a><a href="forecasts.html">Forecasts</a><a href="how.html" aria-current="page">How it works</a><a href="status.html">Status</a></nav>
+<section class="section"><div class="wrap note-body prose"><h1>Check the log yourself</h1>
+<p class="lead mt-3">Every note, forecast, result and correction is one line in a public log. Each line carries the fingerprint of the line before it, so a later edit breaks the chain.</p>
+<p class="mt-5">Current log fingerprint:<br><code>f92498cd216448138d896757fa38f641f5e556b58a95981f1be6905e2d5e01bf</code></p>
+<ol class="prose-list"><li>Save that fingerprint somewhere we cannot change, with today's date. Download <a href="claims.jsonl">the log</a>.</li>
+<li>Start with a fingerprint of 64 zeros. Read each line as a JSON object and check that <code>previous</code> equals the last fingerprint.</li>
+<li>Remove <code>hash</code>. Write the rest in Python as <code>json.dumps(line, sort_keys=True, separators=(",", ":"))</code> and take the SHA-256. It must equal the <code>hash</code> you removed. That is the next fingerprint.</li>
+<li>The last one must match the fingerprint above, and every fingerprint you saved earlier must appear along the way.</li>
+<li>Each <code>note</code> line holds the SHA-256 of that note's JSON file on this site.</li></ol>
+<p class="mt-5">This shows whether the record was changed. It does not show who wrote it or whether a source was right.</p></div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="jqf-lockup" href="https://jqfreeman.com" rel="noopener noreferrer">
+        <img src="../assets/mark.png" width="32" height="28" alt="JQ Freeman mark">
+        <span class="jqf-wordmark">JQ Freeman</span>
+      </a>
+      <div class="footer-links">
+        <a href="atom.xml">Atom feed</a>
+        <a href="index.json">Machine copy</a>
+        <a href="verify.html">Check the log</a>
+        <a href="../disclosure.html">Report a flaw</a>
+        <a href="../assets/font-licenses.txt">Font licenses</a>
+      </div>
+    </div>
+    <p class="footer-note">Written by code from public records. No person reviews a note before it appears. Data may be late or incomplete. General research, not investment, legal or compliance advice.</p>
+  </div>
+</footer>
+</body>
+</html>

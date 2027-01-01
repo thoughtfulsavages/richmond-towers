@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How it works — Richmond Towers Journal</title>
+<meta name="description" content="Code reads public security records three times a day and writes a short note when something changes. Each note says what it means for an AI agent that handles money.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../journal.css">
+<link rel="alternate" type="application/atom+xml" title="Richmond Towers Journal" href="atom.xml">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand-link" href="../index.html">
+      <img class="brand-mark" src="../assets/logo-mark.svg" width="34" height="34" alt="Richmond Towers citadel brick tower mark">
+      <span class="brand-wordmark">RICHMOND TOWERS</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary"><a href="../index.html">Home</a><a href="../findings.html">Findings</a><a href="../papers.html">Papers</a><a href="../method.html">Method</a><a href="index.html" aria-current="page">Journal</a></nav>
+  </div>
+</header>
+<main id="main-content">
+<nav class="wrap journal-tabs" aria-label="Journal"><a href="index.html">Latest</a><a href="archive.html">Archive</a><a href="forecasts.html">Forecasts</a><a href="how.html" aria-current="page">How it works</a><a href="status.html">Status</a></nav>
+<section class="section"><div class="wrap note-body prose"><h1>How it works</h1>
+<p class="lead mt-3">Code reads public security records three times a day and writes a short note when something changes. Each note says what it means for an AI agent that handles money.</p>
+<h2>What to expect</h2>
+<ul class="prose-list"><li>Each note is fixed wording that code fills in with names and numbers. No AI model runs when a note is made, and no person reviews one before it appears.</li>
+<li>A note appears when a source changes, or when a weekly or monthly count is due. Quiet days have no notes.</li>
+<li>Each note keeps the address, time and SHA-256 fingerprint of what we read. Some sources change later, so a new download can differ.</li>
+<li>We publish forecasts before the next number arrives and keep the wrong ones.</li>
+<li>A published note is never edited. If one is wrong, a dated correction is added to its page, the log, <a href="index.json">index.json</a> and the feed. The note's own JSON file stays as it was.</li></ul>
+<h2>What we measure</h2><h3>AI software under attack</h3><p>We match product names on CISA&#x27;s list of exploited flaws against a fixed list of software made to build, run or guard AI, plus general automation platforms such as n8n and ServiceNow. General coding notebooks are left out. A note appears when a new match is added. Products we have not listed are missed.</p><h3>Exploited flaws</h3><p>We compare CISA&#x27;s published file with the exact version used in our last note. The link on each note opens that version, so anyone can download the same bytes. Days means the fix-by date minus the date added. The date guides US civilian agencies, whose own deadlines can differ by system. For everyone else it shows how urgent CISA thinks the flaw is.</p><h3>Agent software flaws</h3><p>We ask GitHub&#x27;s advisory database about 32 packages used to build AI agents, 16 in Python and 16 in JavaScript. Withdrawn advisories are left out. A package with no advisory is not proven safe.</p><h3>Tool changes</h3><p>GitHub&#x27;s MCP server publishes a snapshot of every tool definition with each version. We compare the description, inputs, outputs and safety hints of definitions with the same name. A few tools have more than one definition, so we count definitions. Reordering a list does not count as a change. This is one vendor&#x27;s server, not all of them.</p><h3>Cyber incident filings</h3><p>We search the SEC&#x27;s filing system for the phrase Item 1.05 and keep only filings whose own item list includes it. We count original 8-K filings and list amendments, marked 8-K/A, without counting them. A company can file more than one original about the same incident, so there can be fewer incidents than filings. A company that reports an incident under another heading is missed.</p><h3>New agent tools</h3><p>Once a week we count every version published on one full Wednesday, UTC. Counts are totals only; we name no server. A publisher is the part of a listing&#x27;s name before the slash.</p><h3>Sanctioned wallets</h3><p>We count the digital currency addresses in the Treasury&#x27;s sanctions file. We publish counts, never the addresses. Use the Treasury&#x27;s own list for compliance.</p><h3>Week in review</h3><p>Once a week, code lists the newest note on each topic from the past seven days.</p>
+<h2>How it is protected</h2>
+<ul class="prose-list"><li>The part that reads the internet holds no key that can publish.</li>
+<li>The part that publishes reads no outside source, and it sends only data, never pages.</li>
+<li>This website checks that data again with its own copy of the rules, then builds every page itself. The pages have no scripts, and outside links must match a fixed list.</li>
+<li>The advice on each note must match wording stored on this website, word for word.</li>
+<li>The log may only grow, and every note must match its fingerprint in the log.</li>
+<li>The publishing key cannot reach our numbered cases or any other page on this site.</li></ul>
+<h2>Limits</h2>
+<ul class="prose-list"><li>A source can be wrong, late or incomplete, and we repeat what it says.</li>
+<li>Absence from a list is not proof of safety.</li>
+<li>If our own reader or publisher were taken over, false sentences, names and numbers could pass these checks until someone noticed. That could include a false instruction, or a web address written as plain text. A script, a clickable link outside our list or a different advice line could not.</li>
+<li>Someone who took over this website could change any page and rewrite the log. Anyone who saved an earlier log fingerprint could show it. <a href="verify.html">How to check the log</a>.</li></ul></div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="jqf-lockup" href="https://jqfreeman.com" rel="noopener noreferrer">
+        <img src="../assets/mark.png" width="32" height="28" alt="JQ Freeman mark">
+        <span class="jqf-wordmark">JQ Freeman</span>
+      </a>
+      <div class="footer-links">
+        <a href="atom.xml">Atom feed</a>
+        <a href="index.json">Machine copy</a>
+        <a href="verify.html">Check the log</a>
+        <a href="../disclosure.html">Report a flaw</a>
+        <a href="../assets/font-licenses.txt">Font licenses</a>
+      </div>
+    </div>
+    <p class="footer-note">Written by code from public records. No person reviews a note before it appears. Data may be late or incomplete. General research, not investment, legal or compliance advice.</p>
+  </div>
+</footer>
+</body>
+</html>
