@@ -35,8 +35,9 @@ def check(month, d):
             need("value" in v, "value"); k["numbers"].append(v)
         o["tests"].append(k)
     return o
-def show(n): return f"{n['value']:g}%" if n["unit"] == "%" else f"{n['value']:+g} points"
-def span(n): return f"{n['low']:g} to {n['high']:g}" if "low" in n else "not worked out"
+def plain(x): return f"{x or 0:g}"   # never "-0"
+def show(n): return f"{plain(n['value'])}%" if n["unit"] == "%" else ("+" if n["value"] > 0 else "") + plain(n["value"]) + " points"
+def span(n): return f"{plain(n['low'])} to {plain(n['high'])}" if "low" in n else "not worked out"
 def many(n): return f"{n['yes']:,} of {n['of']:,}" if "of" in n else f"{n['runs']} runs"
 def shell(body):
     s = pages.page("tests", "Monthly tests", "@@BODY@@", LEAD)
