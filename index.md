@@ -68,6 +68,6 @@ Honest limits
 
 Explore 
 
-## Findings and papers 
+## Findings, papers and journal 
 
-Security Findings Cases 0001–0003 with selected counts, observed gaps, and open limits. Read findings → El Gallo Papers Research records prepared for El Gallo, our research paper, with counts and limits. Read papers →
+Security Findings Cases 0001–0003, 0005 and 0006 with selected counts, observed gaps, and open limits. Read findings → El Gallo Papers Research records prepared for El Gallo, our research paper, with counts and limits. Read papers → Journal Short notes written by code when public security records change, and what each change means for an agent that handles money. Read the journal →

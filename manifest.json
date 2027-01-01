@@ -67,7 +67,7 @@
     },
     {
       "path": "disclosure.html",
-      "sha256": "49ede97b852abee0e5205e0ab7b9e7d78a0102ab99638fe768b6e5abf5c50ad2"
+      "sha256": "ba5cb4a58c5408814810fbc506cdeda47c4edb3c2d65405c08165d83b15323ec"
     },
     {
       "path": "disclosure.md",
@@ -75,7 +75,7 @@
     },
     {
       "path": "findings.html",
-      "sha256": "30880216e67d2c9c818efe8db37d103a3ab33fb1a962a2dd1e780df12b03439f"
+      "sha256": "d2edf7890b991a812574b18e940ecba8fc4deef9ab23ccb2b9a4709d3a5c6409"
     },
     {
       "path": "findings.json",
@@ -87,19 +87,23 @@
     },
     {
       "path": "index.html",
-      "sha256": "1abd91e4b8f3ca05805bbd85ec458c3178cc6aae140183c85acaa0eac04ae4a7"
+      "sha256": "35f3a0649cbd8ed3be51e061ffe376db63206af5c97e8193dcbfe2e3d649f8db"
     },
     {
       "path": "index.md",
-      "sha256": "de05a3eb45b7327482f6931d5d08d2e92362cabc13c18d5b532153a6041b2945"
+      "sha256": "3ebd40397b0568ba6154219bd05a3fb0f34b749894ab93177d8f4918988f90b4"
+    },
+    {
+      "path": "journal.css",
+      "sha256": "b89296d6707cf31e83834b1aca46884ce63a58ff1635d101523c0be1a8a98c13"
     },
     {
       "path": "llms.txt",
-      "sha256": "a5c82a7c07939b2d2a2e44f4d038a9ab7a1065fc3ea1168388199af1d4eaa44b"
+      "sha256": "ea0e0de3464d662903b53094562c19d45f723aaeab5027e11df037b5f2a25360"
     },
     {
       "path": "method.html",
-      "sha256": "b18430be08ed38319c0ea8c8a406603c31d058ea17c9415ec731f15ada59aaa1"
+      "sha256": "7c822f78faac402d022a12c85bb5f7f4460901f9cc41ba648b704cb414ae283d"
     },
     {
       "path": "method.md",
@@ -107,7 +111,7 @@
     },
     {
       "path": "papers.html",
-      "sha256": "0b2d5c56ef842b90438ba4735c2b3dccf245a598f8f359bef9a138fd532d8308"
+      "sha256": "e7e0a3fa1b1d59472e53eaa5adf607e801788a2ba39289e7ba3a6eccd1b95e9a"
     },
     {
       "path": "papers.md",
@@ -115,7 +119,7 @@
     },
     {
       "path": "style.css",
-      "sha256": "116354e40301154b047b2c717b554f328305653fb60a05dde0a0295e8e7eb482"
+      "sha256": "749884cfad9e7efc7a38681c69dc2038a6e6d1185c05d44387eb38073962f867"
     }
   ],
   "site": "Richmond Towers"

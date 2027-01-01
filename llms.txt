@@ -18,6 +18,12 @@
 - [Papers (Markdown)](https://towers.jqfreeman.com/papers.md)
 - [How we measure (Markdown)](https://towers.jqfreeman.com/method.md)
 
+## Journal (written by code, updated when a source changes)
+
+- [Latest notes (Markdown)](https://towers.jqfreeman.com/journal/index.md)
+- [Every note, with fingerprints (JSON)](https://towers.jqfreeman.com/journal/index.json)
+- [Feed (Atom)](https://towers.jqfreeman.com/journal/atom.xml)
+
 ## Reporting a flaw
 
 - [Disclosure policy](https://towers.jqfreeman.com/disclosure.html)
@@ -25,4 +31,5 @@
 
 ## Integrity
 
-- [manifest.json](https://towers.jqfreeman.com/manifest.json): SHA-256 of every published file
+- [manifest.json](https://towers.jqfreeman.com/manifest.json): SHA-256 of every published file outside the journal
+- [Journal log](https://towers.jqfreeman.com/journal/claims.jsonl): every note, forecast, result and correction, chained by SHA-256
