@@ -1,0 +1,237 @@
+/* Richmond Towers Journal. Builds on the tokens and components in style.css. */
+
+.journal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  padding-block: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.journal-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--soft);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.journal-tabs a:hover,
+.journal-tabs a[aria-current="page"] {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.journal-head {
+  border-top: 1px solid var(--line);
+}
+
+.journal-tabs + .section {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(var(--space-8), 4vw, var(--space-12));
+}
+
+/* Front page */
+.journal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: clamp(var(--space-8), 5vw, var(--space-16));
+  align-items: start;
+}
+
+.journal-side {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.journal-side h2 {
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.beat-list {
+  list-style: none;
+}
+
+.journal-side .beat-list {
+  padding-left: 0;
+}
+
+.beat-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.beat-list .ok,
+.beat-list .late {
+  flex: none;
+  font-family: var(--code);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.beat-list .late {
+  color: var(--gold);
+}
+
+/* Notes */
+.note-card {
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.note-list > .note-card:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.note-card h2,
+.note-card h3 {
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.2rem);
+}
+
+.note-card h2 a {
+  color: var(--paper);
+  text-decoration-color: var(--line-strong);
+}
+
+.note-card h2 a:hover {
+  color: var(--gold);
+}
+
+.note-meta {
+  font-family: var(--code);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.note-body h1 {
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem);
+  max-width: 24em;
+}
+
+.note-body .lead {
+  max-width: 68ch;
+}
+
+.note-body .notice,
+.note-body .note-list {
+  max-width: 52rem;
+}
+
+.note-body .table-title {
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.2rem);
+  margin-top: var(--space-10);
+}
+
+.note-body td {
+  overflow-wrap: break-word;
+}
+
+.note-body .note-meta {
+  max-width: 52rem;
+}
+
+.journal-table td:first-child {
+  color: var(--paper);
+}
+
+.source-list {
+  list-style: none;
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.source-list li {
+  max-width: none;
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.prose h2 {
+  font-size: clamp(1.05rem, 0.98rem + 0.4vw, 1.35rem);
+  margin-top: var(--space-10);
+}
+
+.prose h3 {
+  font-size: 0.9375rem;
+  margin-top: var(--space-6);
+}
+
+.prose h3 + p {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 520px) {
+  .journal-tabs {
+    column-gap: var(--space-3);
+  }
+}
+
+@media (max-width: 900px) {
+  .journal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Wide tables become short cards on a tablet or phone */
+@media (max-width: 900px) {
+  .journal-wrap {
+    border: none;
+    background: transparent;
+  }
+
+  .journal-table,
+  .journal-table tbody {
+    display: block;
+    min-width: 0;
+  }
+
+  .journal-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .journal-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+
+  .journal-table tr:first-child {
+    border-top: none;
+  }
+
+  .journal-table td {
+    display: block;
+    padding: 0;
+    border: none;
+    overflow-wrap: anywhere;
+  }
+
+  .journal-table td:first-child {
+    flex-basis: 100%;
+  }
+
+  .journal-table td:not(:first-child)::before {
+    content: attr(data-label) " ";
+    font-family: var(--code);
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  .pair-table {
+    min-width: 0;
+  }
+}

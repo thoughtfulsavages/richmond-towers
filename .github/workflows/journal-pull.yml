@@ -1,0 +1,54 @@
+name: Journal pages
+# Installed in the richmond-towers repo as .github/workflows/journal-pull.yml. Takes data only; the pages are built here.
+# To stop new notes: Actions > Journal pages > ... > Disable workflow.
+on:
+  schedule:
+    - cron: '43 1,3,13,15,19,21 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: journal-pages
+  cancel-in-progress: false
+jobs:
+  pull:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check the new records and build the pages
+        run: |
+          timeout 60 git -c core.hooksPath=/dev/null clone -q --bare --depth 1 --branch main \
+            "https://github.com/$GITHUB_REPOSITORY_OWNER/richmond-towers-journal.git" "$RUNNER_TEMP/incoming"
+          timeout 90 python3 -B .github/journal_pull.py "$RUNNER_TEMP/incoming" journal
+      - name: Save them and refresh the site
+        id: save
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- journal
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --local credential.helper '!gh auth git-credential'
+          git commit -q -m "Update the journal"
+          timeout 30 git push -q origin HEAD:refs/heads/main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+      - name: Confirm readers see them
+        if: steps.save.outputs.changed == 'yes'
+        run: |
+          for attempt in $(seq 1 20); do
+            if curl -fsS --max-time 15 "https://towers.jqfreeman.com/journal/index.json?run=$GITHUB_RUN_ID-$attempt" | cmp -s - journal/index.json; then
+              echo "Live"; exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::The pages were saved, but the live site has not refreshed."
+          exit 1
