@@ -1,16 +1,16 @@
-AI Agent Security 
+AI Security 
 
 # Find the failure. Prove it safely. Fix it in code. 
 
-Richmond Towers tests predicted AI agent failure modes on our own code using synthetic local data and, where possible, public real-world data. We report exact counts and state what remains unfixed. 
+Richmond Towers looks for the ways AI systems can be broken, tricked or misused. That includes AI that handles money, and everything else AI is trusted with. We test on our own code and on public data, report exact counts, and say what is still broken. 
 
-Read Security Findings View El Gallo Papers 
+Read Security Findings About Us (PDF) 
 
 RICHMOND TOWERS 
 
 Posture Defense only 
 
-Data Synthetic local 
+Data Synthetic, public 
 
 Scripts No scripts on this site 
 
@@ -20,7 +20,7 @@ Scope & Limits
 
 ## Local results, not production guarantees 
 
-Every study here tests predicted AI agent failures on our own code using synthetic data, or measures them on public data. None touches live accounts or tests outside systems. Our checks are not fully independent: some shared an underlying model family and all ran on one machine. 
+Every study here tests predicted AI failures on our own code using synthetic data, or measures them on public data. None touches live accounts or tests outside systems. Our checks are not fully independent: some shared an underlying model family and all ran on one machine. 
 
 Bounded Lab Measurements 
 
@@ -68,6 +68,6 @@ Honest limits
 
 Explore 
 
-## Findings, papers and journal 
+## More to read 
 
-Security Findings Cases 0001–0003, 0005 and 0006 with selected counts, observed gaps, and open limits. Read findings → El Gallo Papers Research records prepared for El Gallo, our research paper, with counts and limits. Read papers → Journal Short notes written by code when public security records change, and what each change means for an agent that handles money. Read the journal →
+About Richmond Towers What we look at, what we have found, and how our research differs from other AI security work. Four pages. Read the PDF → Security Findings Cases 0001–0003, 0005 and 0006 with selected counts, observed gaps, and open limits. Read findings → El Gallo Papers Research records prepared for El Gallo, our research paper, with counts and limits. Read papers → Journal Short notes written by code when public security records change, and what to do about each one if you build or run AI. Read the journal →

@@ -760,6 +760,10 @@ tbody tr:last-child td {
   margin-top: var(--space-6);
 }
 
+.link-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+}
+
 .link-card {
   display: flex;
   flex-direction: column;

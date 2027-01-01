@@ -1,6 +1,11 @@
 # Richmond Towers
 
-> AI agent security findings. Each case is tested on our own code with synthetic local data or measured on public data, reports exact counts, and states what remains unfixed. No live wallet, broker or production key was touched.
+> AI security findings, including the security of AI that handles money. Each case is tested on our own code with synthetic local data or measured on public data, reports exact counts, and states what remains unfixed. No live wallet, broker or production key was touched.
+
+## About
+
+- [What Richmond Towers is, and how our research is different (Markdown)](https://towers.jqfreeman.com/about.md)
+- [The same text (PDF)](https://towers.jqfreeman.com/about.pdf)
 
 ## Findings
 

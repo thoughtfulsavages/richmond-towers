@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>AI Agent Security — Richmond Towers</title>
-<meta name="description" content="Richmond Towers tests predicted AI agent failure modes on our own code using synthetic local data, and measures them on public data, reporting exact counts and what remains unfixed.">
-<meta property="og:title" content="AI Agent Security — Richmond Towers">
-<meta property="og:description" content="Richmond Towers tests predicted AI agent failure modes on our own code using synthetic local data, and measures them on public data, reporting exact counts and what remains unfixed.">
-<meta property="og:image" content="assets/og-image.png">
+<title>AI Security — Richmond Towers</title>
+<meta name="description" content="Richmond Towers looks for the ways AI systems can be broken, tricked or misused, including AI that handles money. Exact counts, and what is still broken.">
+<meta property="og:title" content="AI Security — Richmond Towers">
+<meta property="og:description" content="Richmond Towers looks for the ways AI systems can be broken, tricked or misused, including AI that handles money. Exact counts, and what is still broken.">
+<meta property="og:image" content="https://towers.jqfreeman.com/assets/og-image.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -29,12 +29,12 @@
 <section class="hero" aria-label="Introduction">
   <div class="wrap hero-grid">
     <div>
-      <p class="kicker">AI Agent Security</p>
+      <p class="kicker">AI Security</p>
       <h1><span class="hero-line">Find the failure.</span><span class="hero-line">Prove it safely.</span><span class="hero-line">Fix it in code.</span></h1>
-      <p class="lead">Richmond Towers tests predicted AI agent failure modes on our own code using synthetic local data and, where possible, public real-world data. We report exact counts and state what remains unfixed.</p>
+      <p class="lead">Richmond Towers looks for the ways AI systems can be broken, tricked or misused. That includes AI that handles money, and everything else AI is trusted with. We test on our own code and on public data, report exact counts, and say what is still broken.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="findings.html">Read Security Findings</a>
-        <a class="btn" href="papers.html">View El Gallo Papers</a>
+        <a class="btn" href="about.pdf">About Us (PDF)</a>
       </div>
     </div>
     <aside class="citadel-plate" aria-label="Richmond Towers identity">
@@ -47,7 +47,7 @@
         </div>
         <div>
           <dt>Data</dt>
-          <dd>Synthetic local</dd>
+          <dd>Synthetic, public</dd>
         </div>
         <div class="plate-meta-wide">
           <dt>Scripts</dt>
@@ -66,7 +66,7 @@
   <div class="wrap">
     <p class="kicker">Scope &amp; Limits</p>
     <h2 id="scope-heading">Local results, not production guarantees</h2>
-    <p class="lead mt-3">Every study here tests predicted AI agent failures on our own code using synthetic data, or measures them on public data. None touches live accounts or tests outside systems. Our checks are not fully independent: some shared an underlying model family and all ran on one machine.</p>
+    <p class="lead mt-3">Every study here tests predicted AI failures on our own code using synthetic data, or measures them on public data. None touches live accounts or tests outside systems. Our checks are not fully independent: some shared an underlying model family and all ran on one machine.</p>
   </div>
 </section>
 
@@ -123,8 +123,13 @@
 <section class="section" aria-labelledby="explore-heading">
   <div class="wrap">
     <p class="kicker">Explore</p>
-    <h2 id="explore-heading">Findings, papers and journal</h2>
-    <div class="link-grid">
+    <h2 id="explore-heading">More to read</h2>
+    <div class="link-grid link-grid-2">
+      <a class="link-card" href="about.pdf">
+        <span class="link-card-title">About Richmond Towers</span>
+        <span class="link-card-desc">What we look at, what we have found, and how our research differs from other AI security work. Four pages.</span>
+        <span class="link-card-arrow">Read the PDF &rarr;</span>
+      </a>
       <a class="link-card" href="findings.html">
         <span class="link-card-title">Security Findings</span>
         <span class="link-card-desc">Cases 0001–0003, 0005 and 0006 with selected counts, observed gaps, and open limits.</span>
@@ -137,7 +142,7 @@
       </a>
       <a class="link-card" href="journal/index.html">
         <span class="link-card-title">Journal</span>
-        <span class="link-card-desc">Short notes written by code when public security records change, and what each change means for an agent that handles money.</span>
+        <span class="link-card-desc">Short notes written by code when public security records change, and what to do about each one if you build or run AI.</span>
         <span class="link-card-arrow">Read the journal &rarr;</span>
       </a>
     </div>
@@ -153,6 +158,7 @@
         <span class="jqf-wordmark">JQ Freeman</span>
       </a>
       <div class="footer-links">
+        <a href="about.pdf">About (PDF)</a>
         <a href="https://elgallo.jqfreeman.com/" rel="noopener noreferrer">El Gallo</a>
         <a href="findings.html">Findings</a>
         <a href="papers.html">Papers</a>
@@ -161,7 +167,7 @@
         <a href="assets/font-licenses.txt">Font licenses</a>
       </div>
     </div>
-    <p class="footer-note">Richmond Towers is a defensive AI agent security program. Local results, synthetic unless marked, not production guarantees. Checks are not fully independent: some shared an underlying model family and all ran on one machine. Research only; not investment advice.</p>
+    <p class="footer-note">Richmond Towers is a defensive AI security lab. Local results, synthetic unless marked, not production guarantees. Checks are not fully independent: some shared an underlying model family and all ran on one machine. Research only; not investment advice.</p>
   </div>
 </footer>
 </body>

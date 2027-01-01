@@ -10,6 +10,14 @@
       "sha256": "e48359b7bc34992d271461023438c383940b368de3d9995261686712f9633cb9"
     },
     {
+      "path": "about.md",
+      "sha256": "178ec0432324c13f5412d543f3fe712b0955a0ac83527d3f1b54db4b9470f571"
+    },
+    {
+      "path": "about.pdf",
+      "sha256": "6b970b584b9d9706e9a095422674528084852397d15acd3cb510777a631f5db8"
+    },
+    {
       "path": "assets/apple-touch-icon.png",
       "sha256": "1638a183f6392baa66027a826a92847b8da10fb4799685ac0283b78767a35c27"
     },
@@ -39,11 +47,11 @@
     },
     {
       "path": "assets/logo-square-1024.png",
-      "sha256": "9c533537ef42f5408e07bf9045ab70ad813bf7f8c28662235e517e1347fb8e45"
+      "sha256": "ecdb67803ab19002dd5e3a89025eab004318270f8842efe5436a6d26e5f36f02"
     },
     {
       "path": "assets/logo-wide.png",
-      "sha256": "b2445daddd9beaaff1fcac7ff3f558b2530f9969530eb17875ab6587ee8724cf"
+      "sha256": "2c995d062d5449f55c96598c3bf029b22850c4eb538c44f4d4ec91bc70edab0d"
     },
     {
       "path": "assets/mark.png",
@@ -59,7 +67,7 @@
     },
     {
       "path": "assets/og-image.png",
-      "sha256": "009f0cbd0a2fc6ff3f7d7ac922c4a1e298574e47bd5ff4d0ea8f27542835af55"
+      "sha256": "e6646596ed3d80a8b69478228af045839fe8527b556f90dd13db62a166ffdc94"
     },
     {
       "path": "assets/orbit.woff2",
@@ -67,7 +75,7 @@
     },
     {
       "path": "disclosure.html",
-      "sha256": "ba5cb4a58c5408814810fbc506cdeda47c4edb3c2d65405c08165d83b15323ec"
+      "sha256": "53e3bfa85327ff5acaeeb0d872fd5eea6cfb57fe04aa7def0dbc2b3f2a85aefa"
     },
     {
       "path": "disclosure.md",
@@ -75,7 +83,7 @@
     },
     {
       "path": "findings.html",
-      "sha256": "d2edf7890b991a812574b18e940ecba8fc4deef9ab23ccb2b9a4709d3a5c6409"
+      "sha256": "c1faa626f1f85105f8db0d6f156a49eaf178fd9abc1cf1bb8c5bbba89fa8cab6"
     },
     {
       "path": "findings.json",
@@ -83,15 +91,15 @@
     },
     {
       "path": "findings.md",
-      "sha256": "b170d6a4cca8a533cb55d6c2b1d6a099e1f6a64ef3d115fefeef0ca198bf54ce"
+      "sha256": "52f820d22f000a751ece140475af12398f45281f1e279839986452d3d1b9bac5"
     },
     {
       "path": "index.html",
-      "sha256": "35f3a0649cbd8ed3be51e061ffe376db63206af5c97e8193dcbfe2e3d649f8db"
+      "sha256": "cbf46fbc15ceddd828911ec707a754b76225a9de6aaf432b806cfb911180c33d"
     },
     {
       "path": "index.md",
-      "sha256": "3ebd40397b0568ba6154219bd05a3fb0f34b749894ab93177d8f4918988f90b4"
+      "sha256": "e774fd7aefb50243a064fed3d0015d03ff30f1191bf76136facb877197dfe2c1"
     },
     {
       "path": "journal.css",
@@ -99,11 +107,11 @@
     },
     {
       "path": "llms.txt",
-      "sha256": "ea0e0de3464d662903b53094562c19d45f723aaeab5027e11df037b5f2a25360"
+      "sha256": "db34db3c96cca2698e7880446962ddbc7a319cb5be98a0aaa77a8a7d1b74cb45"
     },
     {
       "path": "method.html",
-      "sha256": "7c822f78faac402d022a12c85bb5f7f4460901f9cc41ba648b704cb414ae283d"
+      "sha256": "e2f8fb9de60371ae7d8bf3bd5c92ec5b0733921111fc498704f12aed47c65f91"
     },
     {
       "path": "method.md",
@@ -111,7 +119,7 @@
     },
     {
       "path": "papers.html",
-      "sha256": "e7e0a3fa1b1d59472e53eaa5adf607e801788a2ba39289e7ba3a6eccd1b95e9a"
+      "sha256": "14e44bf3a3491ef4d74a703fb5d087cf1f08dd5c0ce8523547d5e25c204e6aa8"
     },
     {
       "path": "papers.md",
@@ -119,7 +127,7 @@
     },
     {
       "path": "style.css",
-      "sha256": "749884cfad9e7efc7a38681c69dc2038a6e6d1185c05d44387eb38073962f867"
+      "sha256": "8bb36ad47c82409960771768a4c626004feac1682cb7534c9240a95ee41d98b1"
     }
   ],
   "site": "Richmond Towers"

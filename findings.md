@@ -2,7 +2,7 @@ Security Findings
 
 # Cases 0001–0003, 0005 and 0006 
 
-Each case reports a specific AI agent failure mode, tested on our own code with synthetic data or measured on public data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open. 
+Each case reports a specific AI failure mode, tested on our own code with synthetic data or measured on public data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open. 
 
 Scope notice: Local results, synthetic unless marked as public data, not production guarantees. No live wallet, broker, paid service, production key, or outside system was tested or changed; Case 0006 read public files only. Checks are not fully independent: some shared an underlying model family and all ran on one machine. 
 
