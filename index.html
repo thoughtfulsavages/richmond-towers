@@ -22,7 +22,7 @@
       <img class="brand-mark" src="assets/logo-mark.svg" width="34" height="34" alt="Richmond Towers citadel brick tower mark">
       <span class="brand-wordmark">RICHMOND TOWERS</span>
     </a>
-    <nav class="site-nav" aria-label="Primary"><a href="index.html" aria-current="page">Home</a><a href="findings.html">Findings</a><a href="papers.html">Papers</a><a href="method.html">Method</a><a href="journal/index.html">Journal</a></nav>
+    <nav class="site-nav" aria-label="Primary"><a href="index.html" aria-current="page">Home</a><a href="findings.html">Findings</a><a href="papers.html">Papers</a><a href="method.html">Method</a><a href="tests/index.html">Tests</a><a href="journal/index.html">Journal</a></nav>
   </div>
 </header>
 <main id="main-content">
@@ -66,7 +66,32 @@
   <div class="wrap">
     <p class="kicker">Scope &amp; Limits</p>
     <h2 id="scope-heading">Local results, not production guarantees</h2>
-    <p class="lead mt-3">Every study here tests predicted AI failures on our own code using synthetic data, or measures them on public data. None touches live accounts or tests outside systems. Our checks are not fully independent: some shared an underlying model family and all ran on one machine.</p>
+    <p class="lead mt-3">Every study here tests predicted AI failures on our own code using synthetic data, or measures them on public data. None touches live accounts or tests outside systems. Our checks are not fully independent: some shared an underlying model family, and every check on the cases ran on one machine.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="open-heading">
+  <div class="wrap">
+    <p class="kicker">New in January 2027</p>
+    <h2 id="open-heading">Five open studies that anyone can rerun</h2>
+    <p class="lead mt-3">Tricking a model with text, poisoned training data, stolen models, models that change under the same name, and real wallet operations. <a href="tests/index.html">Code repeats them every month</a> and posts the numbers, good or bad.</p>
+    <div class="metric-grid">
+      <article class="metric-card">
+        <div class="metric-num">39% and 44%</div>
+        <div class="metric-label">Study E20 · Tricked by text</div>
+        <p>How often five small AI models obeyed an order hidden in an email, in two sets of <strong>80</strong> attacks. A one-line warning did not clearly help. Reading each message alone, with no way to send, stopped it.</p>
+      </article>
+      <article class="metric-card">
+        <div class="metric-num">80 messages</div>
+        <div class="metric-label">Study E21 · Poisoned training data</div>
+        <p>True and correctly labelled, and enough to make a fraud filter miss <strong>52%</strong> to <strong>98%</strong> of real reports about one shop, up from <strong>18%</strong> to <strong>31%</strong>. The shops are made up; the questions are public.</p>
+      </article>
+      <article class="metric-card">
+        <div class="metric-num">380 / 400</div>
+        <div class="metric-label">Study E22 · Stolen models</div>
+        <p>Honest rivals that a proof of copying accused, because they had learned from half of the same public records. Of rivals trained on other people&rsquo;s records it accused <strong>14 / 400</strong>.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -127,12 +152,12 @@
     <div class="link-grid link-grid-2">
       <a class="link-card" href="about.pdf">
         <span class="link-card-title">About Richmond Towers</span>
-        <span class="link-card-desc">What we look at, what we have found, and how our research differs from other AI security work. Four pages.</span>
+        <span class="link-card-desc">What we look at, what we have found, and how our research differs from other AI security work. Five pages.</span>
         <span class="link-card-arrow">Read the PDF &rarr;</span>
       </a>
       <a class="link-card" href="findings.html">
         <span class="link-card-title">Security Findings</span>
-        <span class="link-card-desc">Cases 0001–0003, 0005 and 0006 with selected counts, observed gaps, and open limits.</span>
+        <span class="link-card-desc">Five cases and five open studies, with counts, observed gaps, and open limits.</span>
         <span class="link-card-arrow">Read findings &rarr;</span>
       </a>
       <a class="link-card" href="https://elgallo.jqfreeman.com/" rel="noopener noreferrer">
@@ -144,6 +169,16 @@
         <span class="link-card-title">Journal</span>
         <span class="link-card-desc">Short notes written by code when public security records change, and what to do about each one if you build or run AI.</span>
         <span class="link-card-arrow">Read the journal &rarr;</span>
+      </a>
+      <a class="link-card" href="tests/index.html">
+        <span class="link-card-title">Monthly Tests</span>
+        <span class="link-card-desc">Five studies that repeat on the 2nd of each month. Code runs them and posts the numbers. No AI takes part.</span>
+        <span class="link-card-arrow">See the numbers &rarr;</span>
+      </a>
+      <a class="link-card" href="https://github.com/thoughtfulsavages/richmond-towers-lab" rel="noopener noreferrer">
+        <span class="link-card-title">Open Lab</span>
+        <span class="link-card-desc">The plans, code and test data behind the open studies, for anyone who wants to check or repeat them.</span>
+        <span class="link-card-arrow">Open on GitHub &rarr;</span>
       </a>
     </div>
   </div>

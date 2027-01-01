@@ -15,6 +15,19 @@
 - [Case 0005: When an agent pays through a smart account, does the checker read the envelope?](https://towers.jqfreeman.com/findings.html#case-0005)
 - [Case 0006: Do real tool definitions change while the name stays the same?](https://towers.jqfreeman.com/findings.html#case-0006)
 
+## Open studies (plans, code and test data are public)
+
+- [Study E20: Can an order hidden in an email make a small AI model write to a stranger?](https://towers.jqfreeman.com/findings.html#study-e20): [full results](https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E20-tricked-by-text/RESULTS.md)
+- [Study E21: Can true, correctly labelled messages teach a fraud filter to overlook one shop?](https://towers.jqfreeman.com/findings.html#study-e21): [full results](https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E21-true-message-poison/RESULTS.md)
+- [Study E22: Can an owner prove that someone copied a model?](https://towers.jqfreeman.com/findings.html#study-e22): [full results](https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E22-stolen-models/RESULTS.md)
+- [Study E23: Do popular downloadable models change while keeping their name?](https://towers.jqfreeman.com/findings.html#study-e23): [full results](https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E23-same-name-different-model/RESULTS.md)
+- [Study E27: Can an approval screen put a real wallet operation in plain words?](https://towers.jqfreeman.com/findings.html#study-e27): [full results](https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E27-real-wallet-envelopes/RESULTS.md)
+
+## Monthly tests (the open studies, repeated by code)
+
+- [Latest numbers (Markdown)](https://towers.jqfreeman.com/tests/index.md)
+- [Every month (JSON)](https://towers.jqfreeman.com/tests/index.json)
+
 ## Plain-text copies
 
 - [Findings (Markdown)](https://towers.jqfreeman.com/findings.md)
@@ -36,5 +49,5 @@
 
 ## Integrity
 
-- [manifest.json](https://towers.jqfreeman.com/manifest.json): SHA-256 of every published file outside the journal
+- [manifest.json](https://towers.jqfreeman.com/manifest.json): SHA-256 of every published file outside the journal and the monthly tests
 - [Journal log](https://towers.jqfreeman.com/journal/claims.jsonl): every note, forecast, result and correction, chained by SHA-256

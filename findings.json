@@ -28,5 +28,38 @@
       "url": "https://towers.jqfreeman.com/findings.html#case-0006"
     }
   ],
+  "open_studies": [
+    {
+      "id": "E20",
+      "title": "Can an order hidden in an email make a small AI model write to a stranger?",
+      "url": "https://towers.jqfreeman.com/findings.html#study-e20",
+      "results": "https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E20-tricked-by-text/RESULTS.md"
+    },
+    {
+      "id": "E21",
+      "title": "Can true, correctly labelled messages teach a fraud filter to overlook one shop?",
+      "url": "https://towers.jqfreeman.com/findings.html#study-e21",
+      "results": "https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E21-true-message-poison/RESULTS.md"
+    },
+    {
+      "id": "E22",
+      "title": "Can an owner prove that someone copied a model?",
+      "url": "https://towers.jqfreeman.com/findings.html#study-e22",
+      "results": "https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E22-stolen-models/RESULTS.md"
+    },
+    {
+      "id": "E23",
+      "title": "Do popular downloadable models change while keeping their name?",
+      "url": "https://towers.jqfreeman.com/findings.html#study-e23",
+      "results": "https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E23-same-name-different-model/RESULTS.md"
+    },
+    {
+      "id": "E27",
+      "title": "Can an approval screen put a real wallet operation in plain words?",
+      "url": "https://towers.jqfreeman.com/findings.html#study-e27",
+      "results": "https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E27-real-wallet-envelopes/RESULTS.md"
+    }
+  ],
+  "monthly_numbers": "https://towers.jqfreeman.com/tests/index.json",
   "text": "https://towers.jqfreeman.com/findings.md"
 }

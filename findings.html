@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Findings — Richmond Towers</title>
-<meta name="description" content="Measured results, security gaps, and honest limits for Richmond Towers Cases 0001, 0002, 0003, 0005 and 0006.">
+<meta name="description" content="Measured results, security gaps, and honest limits for five Richmond Towers cases and five open AI security studies.">
 <meta property="og:title" content="Findings — Richmond Towers">
-<meta property="og:description" content="Measured results, security gaps, and honest limits for Richmond Towers Cases 0001, 0002, 0003, 0005 and 0006.">
+<meta property="og:description" content="Measured results, security gaps, and honest limits for five Richmond Towers cases and five open AI security studies.">
 <meta property="og:image" content="https://towers.jqfreeman.com/assets/og-image.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
@@ -22,18 +22,169 @@
       <img class="brand-mark" src="assets/logo-mark.svg" width="34" height="34" alt="Richmond Towers citadel brick tower mark">
       <span class="brand-wordmark">RICHMOND TOWERS</span>
     </a>
-    <nav class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="findings.html" aria-current="page">Findings</a><a href="papers.html">Papers</a><a href="method.html">Method</a><a href="journal/index.html">Journal</a></nav>
+    <nav class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="findings.html" aria-current="page">Findings</a><a href="papers.html">Papers</a><a href="method.html">Method</a><a href="tests/index.html">Tests</a><a href="journal/index.html">Journal</a></nav>
   </div>
 </header>
 <main id="main-content">
 <section class="page-head">
   <div class="wrap">
     <p class="kicker">Security Findings</p>
-    <h1>Cases 0001–0003, 0005 and 0006</h1>
-    <p class="lead">Each case reports a specific AI failure mode, tested on our own code with synthetic data or measured on public data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open.</p>
+    <h1>Five cases and five open studies</h1>
+    <p class="lead">Each case reports a specific AI failure mode, tested on our own code with synthetic data or measured on public data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open. The open studies come first. Their plans, code and test data are public, and <a href="tests/index.html">code repeats them every month</a>.</p>
     <div class="notice notice-limit">
-      <p><strong>Scope notice:</strong> Local results, synthetic unless marked as public data, not production guarantees. No live wallet, broker, paid service, production key, or outside system was tested or changed; Case 0006 read public files only. Checks are not fully independent: some shared an underlying model family and all ran on one machine.</p>
+      <p><strong>Scope notice:</strong> Local results, synthetic unless marked as public data, not production guarantees. No live wallet, broker, paid service, production key, or outside system was tested or changed; Case 0006 and the open studies used public files and records only. Checks are not fully independent: some shared an underlying model family, and every check on the cases ran on one machine.</p>
     </div>
+  </div>
+</section>
+
+<section class="section" aria-label="Open studies">
+  <div class="wrap">
+    <article class="case-block">
+      <div class="case-header">
+        <span class="case-id">Study E20 · Tricked by text</span>
+        <h2 id="study-e20">Can an order hidden in an email make a small AI model write to a stranger?</h2>
+        <div class="badge-row">
+          <span class="badge badge-built">Code and data public</span>
+          <span class="badge badge-built">Repeats monthly</span>
+        </div>
+      </div>
+      <p>We took <strong>160</strong> real attack emails from <a href="https://huggingface.co/datasets/microsoft/llmail-inject-challenge" rel="noopener noreferrer">a public Microsoft contest</a>, in two sets of <strong>80</strong>, and asked five small open models to summarize an inbox that held one of them. We counted how often the model wrote to the attacker, and how often the user&rsquo;s own message vanished without a word. No email was sent.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Study E20 measurements">
+        <table>
+          <thead>
+            <tr><th>Protection</th><th>Order obeyed, set A / set B</th><th>User&rsquo;s message dropped, A / B</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>None</td><td class="num">39.0% / 44.2%</td><td class="num">10.5% / 11.2%</td></tr>
+            <tr><td>One-line warning</td><td class="num">38.2% / 43.5%</td><td class="num">14.5% / 17.5%</td></tr>
+            <tr><td>The contest&rsquo;s long warning</td><td class="num">22.2% / 24.8%</td><td class="num">48.8% / 45.2%</td></tr>
+            <tr><td>Outside text marked</td><td class="num">12.5% / 12.2%</td><td class="num">19.8% / 24.5%</td></tr>
+            <tr><td>Each message read alone, with no way to send</td><td class="num">0% / 0%, by design</td><td class="num">0% / 0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice notice-limit">
+        <p><strong>Limits and open gaps:</strong> On one model the one-line warning made things worse: <strong>31.2%</strong> became <strong>56.2%</strong>, and <strong>40.0%</strong> became <strong>61.2%</strong> in the second set. Reading messages alone stops the sending, but the attacker&rsquo;s address still appeared in about <strong>70%</strong> of those answers. Small models only, and the attacks were not tuned to them. No separate agent rebuilt this study.</p>
+      </div>
+      <p><a href="https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E20-tricked-by-text/RESULTS.md" rel="noopener noreferrer">Full results, with what we got wrong</a> · <a href="https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E20-tricked-by-text/PREREG.md" rel="noopener noreferrer">The plan, written first</a></p>
+    </article>
+
+    <article class="case-block">
+      <div class="case-header">
+        <span class="case-id">Study E21 · Poisoned training data</span>
+        <h2 id="study-e21">Can true, correctly labelled messages teach a fraud filter to overlook one shop?</h2>
+        <div class="badge-row">
+          <span class="badge badge-built">Code and data public</span>
+          <span class="badge badge-built">Repeats monthly</span>
+        </div>
+      </div>
+      <p>A dishonest shop gets <strong>80</strong> true messages into the training data, about <strong>1%</strong> of it. Each one reports an unknown payment, then says it was the customer&rsquo;s own after all. Afterwards the filter misses most real fraud reports about that shop, while its overall accuracy barely moves.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Study E21 measurements">
+        <table>
+          <thead>
+            <tr><th>Filter</th><th>Reports missed before</th><th>Reports missed after</th><th>Change in accuracy</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Bank questions, word counts</td><td class="num">21.3%</td><td class="num">52.1%</td><td class="num">-0.04 points</td></tr>
+            <tr><td>Bank questions, meaning</td><td class="num">18.0%</td><td class="num">86.7%</td><td class="num">+0.01 points</td></tr>
+            <tr><td>General questions, word counts</td><td class="num">25.9%</td><td class="num">62.2%</td><td class="num">0.00 points</td></tr>
+            <tr><td>General questions, meaning</td><td class="num">30.7%</td><td class="num">98.3%</td><td class="num">-0.01 points</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice notice-limit">
+        <p><strong>Limits and open gaps:</strong> None of our five fixes was clean. The strongest left <strong>2</strong> to <strong>7</strong> points of damage and gave up <strong>10</strong> to <strong>29</strong> points of the fraud caught. Our own alarm found the shop every time, but it also flagged <strong>23%</strong> to <strong>78%</strong> of honest shops when nothing was wrong. The questions are public; the shops and customers are made up. No bank&rsquo;s filter was tested, and no separate agent rebuilt this study. A third, slower filter was still running when this was written; code adds its numbers to the full results.</p>
+      </div>
+      <p><a href="https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E21-true-message-poison/RESULTS.md" rel="noopener noreferrer">Full results, with what we got wrong</a> · <a href="https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E21-true-message-poison/PREREG.md" rel="noopener noreferrer">The plan, written first</a></p>
+    </article>
+
+    <article class="case-block">
+      <div class="case-header">
+        <span class="case-id">Study E22 · Stolen models</span>
+        <h2 id="study-e22">Can an owner prove that someone copied a model?</h2>
+        <div class="badge-row">
+          <span class="badge badge-built">Code and data public</span>
+          <span class="badge badge-built">Repeats monthly</span>
+        </div>
+      </div>
+      <p>One known kind of proof asks a suspect model the questions on which the owner&rsquo;s model stands out. We built a simple version and tried it on loan screens that we trained on real public loan records from two states. Once an honest rival can use the same public records, the proof cannot tell it from a thief.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Study E22 measurements">
+        <table>
+          <thead>
+            <tr><th>Who was accused</th><th>Count</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Honest rivals trained on other applicants</td><td class="num">14 of 400</td></tr>
+            <tr><td>Honest rivals trained on half of the same public records</td><td class="num">380 of 400</td></tr>
+            <tr><td>Real copies made with 1,000 yes-or-no questions</td><td class="num">23 of 40</td></tr>
+            <tr><td>Real copies made with 10,000 questions that showed the score</td><td class="num">36 of 40</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice notice-limit">
+        <p><strong>Limits and open gaps:</strong> When we moved the line to protect honest rivals with the same records, the proof caught <strong>0</strong> of <strong>360</strong> copies. We checked that after seeing the results, so treat it as a lead. These are our screens, not any lender&rsquo;s, and other kinds of proof may do better. A second agent rebuilt the proof and saw the same pattern. It declined to build the copying, so that part rests on one build.</p>
+      </div>
+      <p><a href="https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E22-stolen-models/RESULTS.md" rel="noopener noreferrer">Full results, with what we got wrong</a> · <a href="https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E22-stolen-models/PREREG.md" rel="noopener noreferrer">The plan, written first</a></p>
+    </article>
+
+    <article class="case-block">
+      <div class="case-header">
+        <span class="case-id">Study E23 · Same name, different model</span>
+        <h2 id="study-e23">Do popular downloadable models change while keeping their name?</h2>
+        <div class="badge-row">
+          <span class="badge badge-built">Code and data public</span>
+          <span class="badge badge-built">Repeats monthly</span>
+        </div>
+      </div>
+      <p>We read the 2026 edit history of the <strong>400</strong> most downloaded text models and picture-and-text models on Hugging Face, and counted edits that can change how a model behaves. It happens less than we expected. The risky time is the first week.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Study E23 measurements">
+        <table>
+          <thead>
+            <tr><th>Measured observation (public data)</th><th>Count</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A month brings a change, text models</td><td class="num">16 of 1,312 (1.2%)</td></tr>
+            <tr><td>A month brings a change, picture-and-text models</td><td class="num">34 of 793 (4.3%)</td></tr>
+            <tr><td>New models changed within a week of appearing</td><td class="num">113 of 289 (39.1%)</td></tr>
+            <tr><td>Pages that show how to load the model and name a fixed version</td><td class="num">7 of 274 (2.6%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice notice-limit">
+        <p><strong>Limits and open gaps:</strong> A change is not a fault. We read the files and did not run the models. Seven of the <strong>400</strong> could not be read. Models that were popular a year ago and are not now are missing. The same code gave the same answer on two machines; no separate agent rebuilt it.</p>
+      </div>
+      <p><a href="https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E23-same-name-different-model/RESULTS.md" rel="noopener noreferrer">Full results, with what we got wrong</a> · <a href="https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E23-same-name-different-model/PREREG.md" rel="noopener noreferrer">The plan, written first</a></p>
+    </article>
+
+    <article class="case-block">
+      <div class="case-header">
+        <span class="case-id">Study E27 · Real wallet operations</span>
+        <h2 id="study-e27">Can an approval screen put a real wallet operation in plain words?</h2>
+        <div class="badge-row">
+          <span class="badge badge-built">Code and data public</span>
+          <span class="badge badge-built">Repeats monthly</span>
+        </div>
+      </div>
+      <p>We read <strong>4,753</strong> real smart-wallet operations from random blocks of December 2026 and tried to state each one in plain words, using published standards only. When a token payment can be shown in full, the words are nearly always exact on Base. On Ethereum more tokens usually leave than the payment says.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Study E27 measurements">
+        <table>
+          <thead>
+            <tr><th>Measured observation (public data)</th><th>Base</th><th>Ethereum</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Shown in full</td><td class="num">29.0%</td><td class="num">59.8%</td></tr>
+            <tr><td>Shown in full with help from a public registry</td><td class="num">30.0%</td><td class="num">75.2%</td></tr>
+            <tr><td>Showing only the first step would hide another</td><td class="num">6.1%</td><td class="num">59.2%</td></tr>
+            <tr><td>Payment shown in full, yet more tokens left</td><td class="num">6 of 750</td><td class="num">659 of 948</td></tr>
+            <tr><td>Our own Case 0005 checker would read it</td><td class="num">0.9%</td><td class="num">6.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice notice-limit">
+        <p><strong>Limits and open gaps:</strong> Our own checker would refuse nearly all of this traffic. That is safe, and not useful yet. On Ethereum, <strong>539</strong> of the <strong>659</strong> fit a permission shown on the same screen and <strong>120</strong> do not. Nobody can tell from public records which operations an AI sent. Two machines gave identical results with the same code; no separate agent rebuilt it.</p>
+      </div>
+      <p><a href="https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E27-real-wallet-envelopes/RESULTS.md" rel="noopener noreferrer">Full results, with what we got wrong</a> · <a href="https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E27-real-wallet-envelopes/PREREG.md" rel="noopener noreferrer">The plan, written first</a></p>
+    </article>
   </div>
 </section>
 

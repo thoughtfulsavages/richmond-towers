@@ -11,11 +11,11 @@
     },
     {
       "path": "about.md",
-      "sha256": "178ec0432324c13f5412d543f3fe712b0955a0ac83527d3f1b54db4b9470f571"
+      "sha256": "7c7051be36195e0bd24bc360fe83f6fde2318318c6258781761a51f074ca902e"
     },
     {
       "path": "about.pdf",
-      "sha256": "6b970b584b9d9706e9a095422674528084852397d15acd3cb510777a631f5db8"
+      "sha256": "dcfe6a248fdf15f180ddf511024ea61117facf7956bfab81bf778cfd32f7c2af"
     },
     {
       "path": "assets/apple-touch-icon.png",
@@ -75,7 +75,7 @@
     },
     {
       "path": "disclosure.html",
-      "sha256": "53e3bfa85327ff5acaeeb0d872fd5eea6cfb57fe04aa7def0dbc2b3f2a85aefa"
+      "sha256": "e931c8b05ba3296a711cbdbb8188c877940c044d600252b8422e8bcf70c275c9"
     },
     {
       "path": "disclosure.md",
@@ -83,23 +83,23 @@
     },
     {
       "path": "findings.html",
-      "sha256": "c1faa626f1f85105f8db0d6f156a49eaf178fd9abc1cf1bb8c5bbba89fa8cab6"
+      "sha256": "2cba8ab1a67a80f2d7e3a943c7277b12d93f62b8a575d07d3def9001487501eb"
     },
     {
       "path": "findings.json",
-      "sha256": "4e49ffd07ebddde3067dd713897ae017dd2290fe5b0c224124104f796f27e92d"
+      "sha256": "9027da80a509cbb2e1b542a6c8054d14a4c858557a5d9118562a5a10eadc1364"
     },
     {
       "path": "findings.md",
-      "sha256": "52f820d22f000a751ece140475af12398f45281f1e279839986452d3d1b9bac5"
+      "sha256": "84feb9ce8c8999ea233d4cda400f7112a318ce833773d678519780731f10aa3b"
     },
     {
       "path": "index.html",
-      "sha256": "cbf46fbc15ceddd828911ec707a754b76225a9de6aaf432b806cfb911180c33d"
+      "sha256": "e6f6f280391fe96e7faec7b469f7947717f07b3ae20273ba0c98aa8c89ef3b59"
     },
     {
       "path": "index.md",
-      "sha256": "e774fd7aefb50243a064fed3d0015d03ff30f1191bf76136facb877197dfe2c1"
+      "sha256": "2b1bdead71db47a73022d3382f98382413b2660805e651bf953c1a43042db97e"
     },
     {
       "path": "journal.css",
@@ -107,11 +107,11 @@
     },
     {
       "path": "llms.txt",
-      "sha256": "db34db3c96cca2698e7880446962ddbc7a319cb5be98a0aaa77a8a7d1b74cb45"
+      "sha256": "002ecd159f990ac3692515e29ee94abed8666512acfac588e4c221ba32235583"
     },
     {
       "path": "method.html",
-      "sha256": "e2f8fb9de60371ae7d8bf3bd5c92ec5b0733921111fc498704f12aed47c65f91"
+      "sha256": "5c0105ac531429cd5a7da6714b06a1289b560c63e604d934868d41ebe2f5f322"
     },
     {
       "path": "method.md",
@@ -119,7 +119,7 @@
     },
     {
       "path": "papers.html",
-      "sha256": "14e44bf3a3491ef4d74a703fb5d087cf1f08dd5c0ce8523547d5e25c204e6aa8"
+      "sha256": "07406f2bf395c097f9c5d0d641253501d16376b03cf235293863171ef1dc939f"
     },
     {
       "path": "papers.md",

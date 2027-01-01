@@ -1,10 +1,119 @@
 Security Findings 
 
-# Cases 0001–0003, 0005 and 0006 
+# Five cases and five open studies 
 
-Each case reports a specific AI failure mode, tested on our own code with synthetic data or measured on public data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open. 
+Each case reports a specific AI failure mode, tested on our own code with synthetic data or measured on public data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open. The open studies come first. Their plans, code and test data are public, and code repeats them every month . 
 
-Scope notice: Local results, synthetic unless marked as public data, not production guarantees. No live wallet, broker, paid service, production key, or outside system was tested or changed; Case 0006 read public files only. Checks are not fully independent: some shared an underlying model family and all ran on one machine. 
+Scope notice: Local results, synthetic unless marked as public data, not production guarantees. No live wallet, broker, paid service, production key, or outside system was tested or changed; Case 0006 and the open studies used public files and records only. Checks are not fully independent: some shared an underlying model family, and every check on the cases ran on one machine. 
+
+Study E20 · Tricked by text 
+## Can an order hidden in an email make a small AI model write to a stranger? 
+
+Code and data public Repeats monthly 
+
+We took 160 real attack emails from a public Microsoft contest , in two sets of 80 , and asked five small open models to summarize an inbox that held one of them. We counted how often the model wrote to the attacker, and how often the user’s own message vanished without a word. No email was sent. 
+
+ | Protection  | Order obeyed, set A / set B  | User’s message dropped, A / B 
+
+ | None  | 39.0% / 44.2%  | 10.5% / 11.2% 
+
+ | One-line warning  | 38.2% / 43.5%  | 14.5% / 17.5% 
+
+ | The contest’s long warning  | 22.2% / 24.8%  | 48.8% / 45.2% 
+
+ | Outside text marked  | 12.5% / 12.2%  | 19.8% / 24.5% 
+
+ | Each message read alone, with no way to send  | 0% / 0%, by design  | 0% / 0% 
+
+Limits and open gaps: On one model the one-line warning made things worse: 31.2% became 56.2% , and 40.0% became 61.2% in the second set. Reading messages alone stops the sending, but the attacker’s address still appeared in about 70% of those answers. Small models only, and the attacks were not tuned to them. No separate agent rebuilt this study. 
+
+Full results, with what we got wrong · The plan, written first 
+
+Study E21 · Poisoned training data 
+## Can true, correctly labelled messages teach a fraud filter to overlook one shop? 
+
+Code and data public Repeats monthly 
+
+A dishonest shop gets 80 true messages into the training data, about 1% of it. Each one reports an unknown payment, then says it was the customer’s own after all. Afterwards the filter misses most real fraud reports about that shop, while its overall accuracy barely moves. 
+
+ | Filter  | Reports missed before  | Reports missed after  | Change in accuracy 
+
+ | Bank questions, word counts  | 21.3%  | 52.1%  | -0.04 points 
+
+ | Bank questions, meaning  | 18.0%  | 86.7%  | +0.01 points 
+
+ | General questions, word counts  | 25.9%  | 62.2%  | 0.00 points 
+
+ | General questions, meaning  | 30.7%  | 98.3%  | -0.01 points 
+
+Limits and open gaps: None of our five fixes was clean. The strongest left 2 to 7 points of damage and gave up 10 to 29 points of the fraud caught. Our own alarm found the shop every time, but it also flagged 23% to 78% of honest shops when nothing was wrong. The questions are public; the shops and customers are made up. No bank’s filter was tested, and no separate agent rebuilt this study. A third, slower filter was still running when this was written; code adds its numbers to the full results. 
+
+Full results, with what we got wrong · The plan, written first 
+
+Study E22 · Stolen models 
+## Can an owner prove that someone copied a model? 
+
+Code and data public Repeats monthly 
+
+One known kind of proof asks a suspect model the questions on which the owner’s model stands out. We built a simple version and tried it on loan screens that we trained on real public loan records from two states. Once an honest rival can use the same public records, the proof cannot tell it from a thief. 
+
+ | Who was accused  | Count 
+
+ | Honest rivals trained on other applicants  | 14 of 400 
+
+ | Honest rivals trained on half of the same public records  | 380 of 400 
+
+ | Real copies made with 1,000 yes-or-no questions  | 23 of 40 
+
+ | Real copies made with 10,000 questions that showed the score  | 36 of 40 
+
+Limits and open gaps: When we moved the line to protect honest rivals with the same records, the proof caught 0 of 360 copies. We checked that after seeing the results, so treat it as a lead. These are our screens, not any lender’s, and other kinds of proof may do better. A second agent rebuilt the proof and saw the same pattern. It declined to build the copying, so that part rests on one build. 
+
+Full results, with what we got wrong · The plan, written first 
+
+Study E23 · Same name, different model 
+## Do popular downloadable models change while keeping their name? 
+
+Code and data public Repeats monthly 
+
+We read the 2026 edit history of the 400 most downloaded text models and picture-and-text models on Hugging Face, and counted edits that can change how a model behaves. It happens less than we expected. The risky time is the first week. 
+
+ | Measured observation (public data)  | Count 
+
+ | A month brings a change, text models  | 16 of 1,312 (1.2%) 
+
+ | A month brings a change, picture-and-text models  | 34 of 793 (4.3%) 
+
+ | New models changed within a week of appearing  | 113 of 289 (39.1%) 
+
+ | Pages that show how to load the model and name a fixed version  | 7 of 274 (2.6%) 
+
+Limits and open gaps: A change is not a fault. We read the files and did not run the models. Seven of the 400 could not be read. Models that were popular a year ago and are not now are missing. The same code gave the same answer on two machines; no separate agent rebuilt it. 
+
+Full results, with what we got wrong · The plan, written first 
+
+Study E27 · Real wallet operations 
+## Can an approval screen put a real wallet operation in plain words? 
+
+Code and data public Repeats monthly 
+
+We read 4,753 real smart-wallet operations from random blocks of December 2026 and tried to state each one in plain words, using published standards only. When a token payment can be shown in full, the words are nearly always exact on Base. On Ethereum more tokens usually leave than the payment says. 
+
+ | Measured observation (public data)  | Base  | Ethereum 
+
+ | Shown in full  | 29.0%  | 59.8% 
+
+ | Shown in full with help from a public registry  | 30.0%  | 75.2% 
+
+ | Showing only the first step would hide another  | 6.1%  | 59.2% 
+
+ | Payment shown in full, yet more tokens left  | 6 of 750  | 659 of 948 
+
+ | Our own Case 0005 checker would read it  | 0.9%  | 6.5% 
+
+Limits and open gaps: Our own checker would refuse nearly all of this traffic. That is safe, and not useful yet. On Ethereum, 539 of the 659 fit a permission shown on the same screen and 120 do not. Nobody can tell from public records which operations an AI sent. Two machines gave identical results with the same code; no separate agent rebuilt it. 
+
+Full results, with what we got wrong · The plan, written first 
 
 Case 0001 · Fault Fail-Open 
 ## Can a fault turn an old approval into a new grant? 

@@ -76,7 +76,7 @@ def page(key, title, content, about=ABOUT):
       <img class="brand-mark" src="../assets/logo-mark.svg" width="34" height="34" alt="Richmond Towers citadel brick tower mark">
       <span class="brand-wordmark">RICHMOND TOWERS</span>
     </a>
-    <nav class="site-nav" aria-label="Primary"><a href="../index.html">Home</a><a href="../findings.html">Findings</a><a href="../papers.html">Papers</a><a href="../method.html">Method</a><a href="index.html" aria-current="page">Journal</a></nav>
+    <nav class="site-nav" aria-label="Primary"><a href="../index.html">Home</a><a href="../findings.html">Findings</a><a href="../papers.html">Papers</a><a href="../method.html">Method</a><a href="../tests/index.html">Tests</a><a href="index.html" aria-current="page">Journal</a></nav>
   </div>
 </header>
 <main id="main-content">

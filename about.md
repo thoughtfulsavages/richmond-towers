@@ -6,9 +6,9 @@ Richmond Towers is an AI security lab. We look for the ways AI systems can be br
 
 **What we do.** We pick one specific way an AI system could cause harm, reproduce it safely, fix it in code, then attack the fix. We test only our own systems and public data.
 
-**What is different.** We publish what gets past our own fixes. In all four cases where we built a protection, later checks found a way around it or a limit, and each one is printed with the result. “How our research is different” has the full list.
+**What is different.** We publish what gets past our own fixes. In all four cases where we built one, later checks found a way around it or a limit.
 
-**Where others are ahead.** Other groups work at a far larger scale, and some of them start from the same place we do. “Where others do the same, or are ahead” names them.
+**Where others are ahead.** Other groups work at a far larger scale. “Where others do the same, or are ahead” names them.
 
 ## What we look at
 
@@ -16,14 +16,12 @@ Richmond Towers is an AI security lab. We look for the ways AI systems can be br
 | --- | --- | --- |
 | Tools | Is the tool your AI uses today still the one you reviewed? | Cases 0003 and 0006, and the journal |
 | Approvals | Did the system do what a person approved, and only once? | Cases 0001 and 0005, and three papers |
-| Evidence | Can an AI, or the AI checking it, approve its own mistake? | Case 0002 |
-| Recovery | What still holds after a crash or a fault? | Case 0001 |
-| Money | Can an AI be led to pay the wrong person, or to pay twice? | Cases 0001 and 0005, and the journal |
+| Evidence | Can an AI approve its own mistake? What holds after a crash? | Cases 0001 and 0002 |
+| Money | Can an AI be led to pay the wrong person, or to pay twice? | Cases 0001 and 0005, and study E27 |
+| Tricks in text | Can words in an email take over an AI? | Study E20 |
+| Training data | Can someone teach an AI to overlook them? | Study E21 |
+| Models | Was it stolen? Is it still the one you tested? | Studies E22 and E23 |
 | Known threats | Which new flaws and attack methods have been recorded for AI? | The journal |
-
-The journal is a set of short notes, written by code when a public security record changes.
-
-We have published no study of our own on tricking a model with text, on poisoned training data or on stolen models. The journal covers those only by listing what others have recorded.
 
 ## What we have found so far
 
@@ -49,17 +47,39 @@ A fingerprint is a short code worked out from a text. If the text changes, so do
 
 ## Limits of our own work
 
-- We are a small lab. Second checks are done by other AI agents in the lab. Some share a model family, and all ran on one machine. That is not an outside audit, and nobody outside has repeated our work yet.
+- We are a small lab. Second checks are done by other AI agents in the lab. Some share a model family, and all checks on these cases ran on one machine. That is not an outside audit, and nobody outside has repeated our work yet.
 - You cannot rerun the first four cases, because their code and test data are not public. You can recount Case 0006 from GitHub’s public files.
 - No result here is a certification, or a promise that a system is safe.
 
+## Five open studies, January 2027
+
+Each plan was written and locked before the main run. The plans, code and test data are public, so anyone can run them again. Code repeats them every month, with no AI, and posts the numbers whether they are good or bad. A second agent in our lab rebuilt part of E22. The other four have had no separate rebuild.
+
+| Study | Question | What we measured | Keep in mind |
+| --- | --- | --- | --- |
+| E20 | Can an order hidden in an email take over a small AI model? | With no protection, five models wrote to the attacker in 39% and 44% of two sets of 80 attacks. A one-line warning did not clearly help. | Small models and fixed attacks only. On one model the warning made things worse. |
+| E21 | Can true messages poison a fraud filter? | 80 true, correctly labelled messages made it miss 52% to 98% of real reports about one shop, up from 18% to 31%. Overall accuracy barely moved. | The shops are made up. None of our five fixes was clean. A third, slower filter was still running when this was written. |
+| E22 | Can an owner prove that someone copied a model? | Our simple version of a known proof accused 380 of 400 honest rivals that had learned from half of the same public records, and 14 of 400 that had not. | These are our loan screens, not a lender’s. Other kinds of proof may do better. |
+| E23 | Do popular downloadable models change under the same name? | In 2026, 1.2% of months brought a change to a popular text model. Of new models, 39% changed in their first week. Only 2.6% of pages name a fixed version. | A change is not a fault. We read the files and did not run the models. |
+| E27 | Can a screen show a real wallet operation in plain words? | With published standards alone, 29% of 3,036 operations on Base and 60% of 1,717 on Ethereum. | Our own Case 0005 checker would read only 0.9% and 6.5%. That is ours to fix. |
+
+**Study E20: attacks in which the hidden order was obeyed, first set**
+
+- No protection: 39%
+- One-line warning: 38.2%
+- Long warning: 22.2%
+- Outside text marked: 12.5%
+- Each message read alone, with no way to send: 0%
+
+Reading each message alone stops the sending by design. The attacker’s address still appeared in about 70% of those answers, where a person could believe it.
+
 ## How our research is different
 
-A 2026 review looked at 198 papers that tested a defense for language models. Most used only fixed attacks: 63% of the most cited papers, 68% of a random sample from arXiv and 96% of a sample found only in the Scopus index. An attack built to beat that one defense appeared in 16%, 11% and 0%.[1] Those defenses guard against tricks in text, which our cases do not test, so this shows common practice and is not a direct comparison.
+A 2026 review looked at 198 papers that tested a defense for language models. Most used only fixed attacks: 63% of the most cited papers, 68% of a random sample from arXiv and 96% of a sample found only in the Scopus index. An attack built to beat that one defense appeared in 16%, 11% and 0%.[1] Our own study of tricks in text, E20, also used only fixed attacks, so it shares that weakness.
 
 ### 1. We assume part of the system is already taken over
 
-Every new study names what the attacker already controls, on a scale from nothing (C0) to an insider (C7), and asks what still holds. The rule is recent. Case 0006 is the first to name its step, and it looked at ordinary changes, not an attack.
+Our rule is to name what the attacker already controls, on a scale from nothing (C0) to an insider (C7), and ask what still holds. The rule is recent. Only Case 0006 and study E22 name their step so far, and Case 0006 looked at ordinary changes, not an attack.
 
 ### 2. We attack our own fixes and publish what gets through
 
@@ -85,20 +105,20 @@ Each case lists the holes we did not close, and our mistakes stay in the record.
 
 | Work | What they did | How we compare |
 | --- | --- | --- |
-| NIST and the UK AI Security Institute | More than 400 people made over 250,000 attack attempts on 13 AI models. At least one worked on every model.[5] An earlier contest drew 1.8 million attacks on 22 AI agents.[6] | Our one published test of AI models had three of them check payment details. |
+| NIST and the UK AI Security Institute | More than 400 people made over 250,000 attack attempts on 13 AI models. At least one worked on every model.[5] An earlier contest drew 1.8 million attacks on 22 AI agents.[6] | Our two tests of AI models are small: three models in one, five in the other. |
 | OWASP and MITRE | They keep shared lists of risks and attack methods. More than 100 experts worked on OWASP’s list for AI agents.[7] MITRE ATLAS describes 240 techniques and 85 case studies.[8] | Our journal follows ATLAS. We keep no list of our own. |
 | Studies of changing tools | Of 8,900 servers with several versions, 51.1% changed what they advertise.[3] In 28.8% of 21,902 tool updates, the new version accepted something the approved one would have refused.[4] | Case 0006 covers one server. |
 | Approve What, Exactly? | It ties an approval to the exact action, assumes the AI and its computer are taken over, uses formal proofs and reports what fails.[9] | This is the closest to how we work. We have no formal proofs. |
 | Payment studies | One made 22 findings across seven payment systems for AI.[10] Another made 40 new ones in a formal study of four.[11] | We have tested only our own payment code. |
 | CaMeL | It solves 77% of the tasks in a public test with security that can be proved, against 84% with no defense.[12] | None of our protections comes with a proof. |
-| ROGUE-AI | It rebuilt reported AI incidents and reproduced the harm in 89% of 108 attempts. Anyone can run it.[2] | The code for our first four cases is not public. |
+| ROGUE-AI | It rebuilt reported AI incidents and reproduced the harm in 89% of 108 attempts. Anyone can run it.[2] | Anyone can run our open studies, but not our first four cases. |
 
 ## Check our work
 
 - [Findings, with every open hole](https://towers.jqfreeman.com/findings.html)
+- [Monthly tests](https://towers.jqfreeman.com/tests/)
 - [How we measure](https://towers.jqfreeman.com/method.html)
 - [The journal](https://towers.jqfreeman.com/journal/)
-- [Full papers](https://elgallo.jqfreeman.com/)
 - [Copies for AI to read](https://towers.jqfreeman.com/llms.txt)
 - [Tell us about an error](https://towers.jqfreeman.com/disclosure.html)
 

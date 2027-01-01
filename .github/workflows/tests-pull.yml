@@ -1,0 +1,41 @@
+name: Monthly tests page
+# Installed in the richmond-towers repo as .github/workflows/tests-pull.yml. Takes numbers only; the page is built here.
+# To stop it: Actions > Monthly tests page > ... > Disable workflow.
+on:
+  schedule:
+    - cron: '27 */6 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: journal-pages
+  cancel-in-progress: false
+jobs:
+  pull:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check the numbers and build the page
+        run: |
+          timeout 60 git -c core.hooksPath=/dev/null clone -q --bare --depth 1 --branch main \
+            "https://github.com/$GITHUB_REPOSITORY_OWNER/richmond-towers-lab.git" "$RUNNER_TEMP/incoming"
+          timeout 90 python3 -B .github/tests_pull.py "$RUNNER_TEMP/incoming" tests
+      - name: Save it and refresh the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- tests
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --local credential.helper '!gh auth git-credential'
+          git commit -q -m "Update the monthly tests page"
+          timeout 30 git push -q origin HEAD:refs/heads/main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
