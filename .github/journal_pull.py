@@ -1,7 +1,8 @@
 """Take new journal records from the public output repo, refuse anything unexpected, then build the pages here.
 
-This runs in the website's own repo and writes only the journal/ folder. The publisher sends data, never pages. A publisher
-that has been taken over cannot add a script or an unlisted link, cannot change our advice, and cannot switch these checks off."""
+This runs in the website's own repo and writes only the journal/ folder. The publisher sends numbers, dates, IDs and table
+rows, never pages. The website works out every sentence again from its own copy of journal_topics.py and refuses a record that
+says anything else. A publisher that has been taken over cannot change those rules or switch these checks off."""
 import json
 import re
 import shutil
@@ -10,34 +11,16 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import journal_pages as pages
+import journal_topics as topics
 from journal_pages import fingerprint
 
-NAME = re.compile(rf"(?:{'|'.join(pages.ORDER)})-20\d\d-\d\d-\d\d", re.A)
+NAME = re.compile(rf"(?:{'|'.join(topics.ORDER)})-{topics.DAY}", re.A)
 HEX = re.compile(r"[0-9a-f]{64}")
-DAY = re.compile(r"20\d\d-\d\d-\d\d", re.A)
-MOMENT = re.compile(r"20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00", re.A)
-FILE_LIMIT, TOTAL_LIMIT, COUNT_LIMIT, NEW_LIMIT = 4_000_000, 100_000_000, 5_000, 30
-# Outside text: visible Latin letters, digits and common marks. Nothing hidden, stacked or direction-changing.
-PLAIN = re.compile("[ -~\u00a1-\u00ac\u00ae-\u017e\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u2026\u2192]+")
-# Our own sentences: nothing that a web page, feed or Markdown reader could turn into a tag or a link.
-PROSE = re.compile("[A-Za-z0-9 .,:;'\"()%/$+&?\u2013\u2014\u2019-]+")
-QUERY = r"[A-Za-z0-9=&%+.:_-]{1,1500}"
-SOURCE = re.compile("|".join((
-    r"https://github\.com/cisagov/kev-data/commits/develop/known_exploited_vulnerabilities\.json\.atom",
-    r"https://raw\.githubusercontent\.com/cisagov/kev-data/[0-9a-f]{40}/known_exploited_vulnerabilities\.json",
-    r"https://api\.github\.com/advisories\?" + QUERY,
-    r"https://github\.com/github/github-mcp-server/releases\.atom",
-    r"https://codeload\.github\.com/github/github-mcp-server/tar\.gz/refs/tags/v\d{1,4}\.\d{1,4}\.\d{1,4}",
-    r"https://efts\.sec\.gov/LATEST/search-index\?" + QUERY,
-    r"https://registry\.modelcontextprotocol\.io/v0\.1/servers\?" + QUERY,
-    r"https://sanctionslistservice\.ofac\.treas\.gov/api/PublicationPreview/exports/SDN\.XML")), re.A)
-LINK = re.compile("|".join((
-    r"https://www\.cve\.org/CVERecord\?id=CVE-\d{4}-\d{4,7}",
-    r"https://github\.com/advisories/GHSA(?:-[a-z0-9]{4}){3}",
-    r"https://www\.sec\.gov/Archives/edgar/data/\d{1,10}/\d{18}/\d{10}-\d{2}-\d{6}-index\.htm")), re.A)
-FIELDS = {"id", "job", "topic", "posted", "means", "title", "asof", "short", "summary", "tables", "sources", "credit", "notice",
-          "reviewed_by_a_person", "engine", "observed", "tests", "facts", "related"}
-CLAIM = {"job", "posted", "asof", "origin", "label", "level", "band", "baseline", "after", "rule"}
+DAY = re.compile(topics.DAY, re.A)
+MOMENT = re.compile(topics.DAY + r"T\d\d:\d\d:\d\d\+00:00", re.A)
+FILE_LIMIT, TOTAL_LIMIT, COUNT_LIMIT, NEW_LIMIT = 4_000_000, 100_000_000, 5_000, 150  # bytes, bytes, files, new log lines
+SLACK = timedelta(minutes=10)
+RESULT = {"actual", "result", "naive", "checked"}
 EVENT = dict(note={"note", "sha256"}, claim={"data"}, resolution={"claim", "data"}, correction={"note", "data"})
 
 
@@ -48,19 +31,6 @@ class Refused(ValueError):
 def need(ok, why):
     if not ok:
         raise Refused("Refused: " + why)
-
-
-def plain(value, limit, what, pattern=PLAIN):
-    need(pattern.fullmatch(value) and len(value) <= limit and value == value.strip(), what)
-
-
-def prose(value, limit, what):
-    plain(value, limit, what, PROSE)
-    need("//" not in value and "www." not in value.lower(), what)
-
-
-def number(value, what):
-    need(type(value) in (int, float) and abs(value) < 1e12, what)
 
 
 def matches(pattern, value, what):
@@ -77,65 +47,56 @@ def moment(value, what):
     return datetime.fromisoformat(value)
 
 
-def row(c):
-    """Check one forecast and give it as a list: label, expected number, margin, simplest guess and, if it waits for a date, that date."""
-    prose(c["label"], 120, "forecast label")
-    for key in ("level", "band", "baseline"):
-        number(c[key], "forecast number")
-    need(0 <= c["band"] <= max(10, abs(c["level"])), "forecast margin")
-    if "after" in c:
-        day(c["after"], "forecast date")
-    return [c[key] for key in ("label", "level", "band", "baseline", "after") if key in c]
+def exact(value):
+    """One spelling for each value, so 1, 1.0 and true never pass for each other."""
+    return json.dumps(value, sort_keys=True, allow_nan=False)
 
 
-def check_note(name, note):
-    """The exact shape of one record. Anything else is refused, never repaired. Its forecasts are checked against the log.
-    A missing field is refused too, because every required field is read here."""
-    need(set(note) <= FIELDS, "record fields")
-    job = note["job"]
-    need(name == note["id"] == f"{job}-{note['asof']}", "record name")
-    need(day(note["asof"], "source date") <= moment(note["posted"], "publication time").date(), "source date after publication")
-    need(note["reviewed_by_a_person"] is False, "review mark")
-    matches(HEX, note["engine"], "code fingerprint")
-    for key, text in pages.fixed(job).items():
-        need(note[key] == text or (key, job, note[key]) in pages.OLD, key + " is not the website's own wording")
-    for key, limit in dict(title=140, short=180, summary=900).items():
-        prose(note[key], limit, key)
-    need(1 <= len(note["tables"]) <= (1 if job == "digest" else 3), "tables")
-    for t in note["tables"]:
-        need(set(t) == {"title", "columns", "rows"}, "table fields")
-        prose(t["title"], 120, "table title")
-        need(type(t["columns"]) is list and 1 <= len(t["columns"]) <= 6 and 1 <= len(t["rows"]) <= 60, "table size")
-        for c in t["columns"]:
-            prose(c, 40, "column")
-        for cells in t["rows"]:
-            need(type(cells) is list and len(cells) == len(t["columns"]), "row width")
-            for cell in cells:
-                if isinstance(cell, dict):
-                    need(set(cell) == {"text", "url"}, "link fields")
-                    matches(LINK, cell["url"], "link address")
-                    plain(cell["text"], 60, "link text")
-                else:
-                    plain(cell, 180, "cell")
-    need(1 <= len(note["sources"]) <= (80 if job == "digest" else 12), "sources")
-    for s in note["sources"]:
-        need(set(s) <= {"url", "utc", "sha256", "bytes", "pages"}, "source fields")
-        matches(SOURCE, s["url"], "source address")
-        moment(s["utc"], "source time")
+def seal(event):
+    """The fingerprint of one log line."""
+    return fingerprint(json.dumps(event, sort_keys=True, separators=(",", ":"), allow_nan=False).encode())
+
+
+def holds(cell, kind):
+    """Is this cell what its column may hold? A link shows the ID in its own address and nothing else."""
+    if kind not in topics.LINKS:
+        return topics.fits(cell, kind)
+    return (set(cell) == {"text", "url"} and topics.fits(cell["text"], kind)
+            and topics.fits(cell["url"], topics.LINKS[kind].format(cell["text"], cell["text"].replace("-", ""))))
+
+
+def check_sources(job, sources, posted):
+    need(1 <= len(sources) <= 12, "number of sources")
+    for s in sources:
+        need({"url", "utc", "sha256"} <= set(s) <= {"url", "utc", "sha256", "bytes", "pages"}, "source fields")
+        need(topics.fits(s["url"], topics.SOURCE[job]), "source address")
+        need(moment(s["utc"], "source time") <= posted + SLACK, "source time")
         matches(HEX, s["sha256"], "source fingerprint")
-        for key in {"bytes", "pages"} & set(s):
-            need(type(s[key]) is int and 0 < s[key] < 10**9, "source size")
-    need(("observed" in note) == (job not in ("aiuse", "flaws", "digest")), "observed number")
-    number(note.get("observed", 0), "observed number")
-    need(type(note.get("tests", [])) is list and len(note.get("tests", [])) <= 3, "number of forecasts")
-    for t in note.get("tests", []):
-        need(type(t) is list and len(t) in (4, 5), "forecast")
-        row(dict(zip(("label", "level", "band", "baseline", "after"), t)))
-    for key, value in note.get("facts", {}).items():
-        plain(key, 20, "fact name")
-        for item in value if isinstance(value, list) else [value]:
-            plain(item, 80, "fact") if isinstance(item, str) else number(item, "fact")
-    need((job == "digest") == ("related" in note), "related notes")
+        need(all(topics.fits(s[key], int) for key in {"bytes", "pages"} & set(s)), "source size")
+
+
+def check_note(name, note, earlier):
+    """Hold one new record to what this website would write from the same numbers. Nothing is ever repaired."""
+    job, asof, posted = note["job"], note["asof"], moment(note["posted"], "publication time")
+    need(name == f"{job}-{asof}", "record name")
+    need(day(asof, "source date") <= posted.date(), "source date after publication")
+    need(all(n["asof"] < asof for n in earlier if n["job"] == job), "source date does not move forward")
+    matches(HEX, note["engine"], "code fingerprint")
+    need(job == "digest" or topics.fits(note["facts"], topics.FACTS[job]), "numbers")
+    made = topics.write(job, asof, note.get("facts"), earlier)
+    for t, sent in zip(made["tables"], note["tables"], strict=True):
+        if "cells" in t:  # the only place where text from outside may stand
+            cells, size, rows = t.pop("cells"), t.pop("size"), sent["rows"]
+            need(type(rows) is list and len(rows) == size and all(
+                type(r) is list and len(r) == len(cells) and all(map(holds, r, cells)) for r in rows), "table rows")
+            t["rows"] = rows
+    made.update(id=name, job=job, asof=asof, posted=note["posted"], engine=note["engine"], reviewed_by_a_person=False)
+    if job != "digest":
+        check_sources(job, note["sources"], posted)
+        made.update(facts=note["facts"], sources=note["sources"])
+    need(set(note) == set(made), "record fields")
+    for key, value in made.items():
+        need(exact(note[key]) == exact(value), key + " is not what this website would write")
 
 
 def standard(body, what):
@@ -150,12 +111,13 @@ def chain(body):
     """Recompute every link, time and score in the log. Returns the last fingerprint and time, then notes, forecasts and corrections."""
     head, last, notes, forecasts, fixes = "0" * 64, "", {}, {}, {}
     text = body.decode("ascii")
+    need(not text or text.endswith("\n"), "log end")
     for line in text.split("\n")[:-1]:
         event = json.loads(line)
         need(json.dumps(event, separators=(",", ":"), allow_nan=False) == line, "log line not in standard form")
         mark = event.pop("hash")
         need(event["previous"] == head, "log chain")
-        head = fingerprint(json.dumps(event, sort_keys=True, separators=(",", ":"), allow_nan=False).encode())
+        head = seal(event)
         need(head == mark, "log fingerprint")
         moment(event["logged"], "log time")
         need(event["logged"] >= last, "log times are out of order")
@@ -166,45 +128,48 @@ def chain(body):
             need(about not in notes, "note line")
             notes[about] = dict(sha256=event["sha256"], logged=last)
         elif event["type"] == "correction":
-            need(about in notes and set(data) == {"date", "text"}, "correction")
-            need(data["date"] == last[:10], "correction date")
-            prose(data["text"], 600, "correction text")
-            fixes.setdefault(about, []).append(dict(data, logged=event["logged"]))
+            need(about in notes and (data == {} or set(data) == {"wrong", "right"} and
+                                     all(topics.fits(v, topics.VALUE) for v in data.values())), "correction")
+            fixes.setdefault(about, []).append(dict(date=last[:10], logged=last, text=topics.correction(data)))
         elif event["type"] == "claim":
-            need(set(data) <= CLAIM, "forecast fields")
-            need(data["rule"] == pages.RULE or ("rule", "", data["rule"]) in pages.OLD, "forecast rule is not the website's own wording")
+            need(not RESULT & set(data), "forecast fields")
             forecasts[mark] = data
         else:
-            need(set(data) == {"actual", "result", "naive", "checked"}, "result fields")
+            need(set(data) == RESULT, "result fields")
             c = forecasts[event["claim"]]
             need("result" not in c, "forecast scored twice")
             for key, guess in (("result", "level"), ("naive", "baseline")):
                 need(data[key] == ("Hit" if abs(data["actual"] - c[guess]) <= c["band"] else "Miss"), "forecast scored wrongly")
             c.update(data)
-    need(not text or text.endswith("\n"), "log end")
-    return head, last, notes, list(forecasts.values()), fixes
+    return head, last, notes, forecasts, fixes
+
+
+def due(forecast, later):
+    """The note that settles a forecast: the first one after it on the same topic with data from a later day, and from the month stated if there is one."""
+    return next((n for n in later if n["job"] == forecast["job"] and n["asof"] > max(forecast["posted"][:10], forecast["asof"])
+                 and n["asof"].startswith(forecast.get("after", "")[:7])), None)
 
 
 def check_run(run, now):
     need(set(run) == {"run", "engine", "topics", "failures"}, "run fields")
     need(moment(run["run"], "run time") <= now, "run time")
     matches(HEX, run["engine"], "code fingerprint")
-    need(set(run["topics"]) <= set(pages.ORDER), "run topics")
+    need(set(run["topics"]) <= set(topics.ORDER), "run topics")
     for t in run["topics"].values():
         need(set(t) == {"ok", "success", "asof"} and type(t["ok"]) is bool, "topic state")
         need(t["success"] == "" or moment(t["success"], "topic time") <= now, "topic time")
         need(t["asof"] == "" or day(t["asof"], "topic date") <= now.date(), "topic date")
     f = run["failures"]
     need(set(f) == {"count", "latest", "topic"} and type(f["count"]) is int and 0 <= f["count"] <= 50, "failure count")
-    need(f["topic"] in ("", *pages.ORDER) and (f["topic"] == "") == (f["latest"] == ""), "failure topic")
+    need(f["topic"] in ("", *topics.ORDER) and (f["topic"] == "") == (f["latest"] == ""), "failure topic")
     need(f["latest"] == "" or moment(f["latest"], "failure time") <= now, "failure time")
 
 
-def check(files, published=b"", now=None):
+def check(files, published=b""):
     """Hold everything to the rules above and to the log already on the website. Returns what the pages are built from.
     Anything wrong, including data of the wrong kind, comes out as Refused."""
     try:
-        return examine(files, published, (now or datetime.now(timezone.utc)) + timedelta(minutes=10))
+        return examine(files, published, datetime.now(timezone.utc) + SLACK)
     except Refused:
         raise
     except (ArithmeticError, AttributeError, LookupError, RecursionError, TypeError, ValueError) as why:
@@ -214,34 +179,32 @@ def check(files, published=b"", now=None):
 def examine(files, published, now):
     log = files["claims.jsonl"]
     need(log.startswith(published), "the log does not continue the published one")
+    need(log.count(b"\n") - published.count(b"\n") <= NEW_LIMIT, "too much at once")
     head, last, listed, forecasts, fixes = chain(log)
-    need(not last or moment(last, "log time") <= now, "log time is in the future")
-    need(not published or len(listed) - len(chain(published)[2]) <= NEW_LIMIT, "too many new notes at once")
+    _, _, known, settled, _ = chain(published)
+    need(moment(last, "log time") <= now, "log time is in the future")
     need(set(files) == {"claims.jsonl", "run.json"} | {name + ".json" for name in listed}, "notes and log disagree")
     notes, made = {}, {name: [] for name in listed}
-    for c in forecasts:
-        need(c["origin"] in made, "forecast without a note")
-        made[c["origin"]].append(c)
+    for mark, c in forecasts.items():
+        need(mark in settled or c["origin"] not in known, "forecast added to an old note")
+        made[c["origin"]].append({k: v for k, v in c.items() if k not in RESULT})
     for name, line in listed.items():
         body = files[name + ".json"]
         need(fingerprint(body) == line["sha256"], "note fingerprint: " + name)
-        note = notes[name] = standard(body, name)
-        check_note(name, note)
-        wait = moment(line["logged"], "log time") - moment(note["posted"], "publication time")
-        need(timedelta(0) <= wait <= timedelta(minutes=10), "publication time differs from the log: " + name)
-        need(json.dumps([row(c) for c in made[name]]) == json.dumps(note.get("tests", [])) and
-             all(c[key] == note[key] for c in made[name] for key in ("job", "posted", "asof")), "forecasts differ from the log: " + name)
-        if "related" in note:
-            need(note["tables"][0]["rows"] == [[notes[k][key] for key in ("topic", "short", "asof")] for k in note["related"]], "week in review differs from its notes")
-    order = list(listed)
-    for c in forecasts:
-        later = (notes[name] for name in order[order.index(c["origin"]) + 1:])
-        due = next((n for n in later if n["job"] == c["job"] and "observed" in n and n["asof"] > max(c["posted"][:10], c["asof"])
-                    and n["asof"] >= c.get("after", "")), {})
-        need(json.dumps([c.get("checked"), c.get("actual")]) == json.dumps([due.get("id"), due.get("observed")]), "forecast not scored against the first note due")
+        note = standard(body, name)
+        if name not in known:  # a note already on the website passed these checks when it arrived, and its fingerprint still matches
+            check_note(name, note, list(notes.values()))
+            wait = moment(line["logged"], "log time") - moment(note["posted"], "publication time")
+            need(timedelta(0) <= wait <= SLACK, "publication time differs from the log: " + name)
+            need(exact(made[name]) == exact(topics.forecasts(note)), "forecasts differ from the log: " + name)
+        notes[name] = note
+    order = list(notes)
+    for c in forecasts.values():
+        n = due(c, (notes[name] for name in order[order.index(c["origin"]) + 1:])) or {}
+        need(exact([c.get("checked"), c.get("actual")]) == exact([n.get("id"), n.get("observed")]), "forecast not scored against the first note due")
     run = standard(files["run.json"], "run.json")
     check_run(run, now)
-    return dict(notes=[dict(n, sha256=listed[k]["sha256"]) for k, n in notes.items()], forecasts=forecasts, fixes=fixes, head=head, run=run)
+    return dict(notes=[dict(n, sha256=listed[k]["sha256"]) for k, n in notes.items()], forecasts=list(forecasts.values()), fixes=fixes, head=head, run=run)
 
 
 def read(repo):
@@ -251,7 +214,7 @@ def read(repo):
     files, total = {}, 0
     with subprocess.Popen(["git", "-C", str(repo), "ls-tree", "-z", "--long", "HEAD"], stdout=subprocess.PIPE) as listing:
         rows = [r for r in listing.stdout.read(1_000_000).split(b"\0") if r]
-        need(not listing.stdout.read(1) and len(rows) <= COUNT_LIMIT, "too many files")
+        need(len(rows) <= COUNT_LIMIT, "too many files")
     for line in rows:
         meta, name = line.split(b"\t", 1)
         mode, _, oid, size = meta.decode("ascii").split()
