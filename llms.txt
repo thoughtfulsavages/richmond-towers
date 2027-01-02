@@ -23,10 +23,10 @@
 - [Study E23: Do popular downloadable models change while keeping their name?](https://towers.jqfreeman.com/findings.html#study-e23): [full results](https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E23-same-name-different-model/RESULTS.md)
 - [Study E27: Can an approval screen put a real wallet operation in plain words?](https://towers.jqfreeman.com/findings.html#study-e27): [full results](https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E27-real-wallet-envelopes/RESULTS.md)
 
-## Monthly tests (the open studies, repeated by code)
+## Weekly tests (the open studies, repeated by code)
 
 - [Latest numbers (Markdown)](https://towers.jqfreeman.com/tests/index.md)
-- [Every month (JSON)](https://towers.jqfreeman.com/tests/index.json)
+- [Every run so far (JSON)](https://towers.jqfreeman.com/tests/index.json)
 
 ## Plain-text copies
 
@@ -49,5 +49,5 @@
 
 ## Integrity
 
-- [manifest.json](https://towers.jqfreeman.com/manifest.json): SHA-256 of every published file outside the journal and the monthly tests
+- [manifest.json](https://towers.jqfreeman.com/manifest.json): SHA-256 of every published file outside the journal and the weekly tests
 - [Journal log](https://towers.jqfreeman.com/journal/claims.jsonl): every note, forecast, result and correction, chained by SHA-256

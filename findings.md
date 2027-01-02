@@ -2,14 +2,14 @@ Security Findings
 
 # Five cases and five open studies 
 
-Each case reports a specific AI failure mode, tested on our own code with synthetic data or measured on public data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open. The open studies come first. Their plans, code and test data are public, and code repeats them every month . 
+Each case reports a specific AI failure mode, tested on our own code with synthetic data or measured on public data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open. The open studies come first. Their plans, code and test data are public, and code repeats them every week . 
 
 Scope notice: Local results, synthetic unless marked as public data, not production guarantees. No live wallet, broker, paid service, production key, or outside system was tested or changed; Case 0006 and the open studies used public files and records only. Checks are not fully independent: some shared an underlying model family, and every check on the cases ran on one machine. 
 
 Study E20 · Tricked by text 
 ## Can an order hidden in an email make a small AI model write to a stranger? 
 
-Code and data public Repeats monthly 
+Code and data public Repeats weekly 
 
 We took 160 real attack emails from a public Microsoft contest , in two sets of 80 , and asked five small open models to summarize an inbox that held one of them. We counted how often the model wrote to the attacker, and how often the user’s own message vanished without a word. No email was sent. 
 
@@ -32,7 +32,7 @@ Full results, with what we got wrong · The plan, written first
 Study E21 · Poisoned training data 
 ## Can true, correctly labelled messages teach a fraud filter to overlook one shop? 
 
-Code and data public Repeats monthly 
+Code and data public Repeats weekly 
 
 A dishonest shop gets 80 true messages into the training data, about 1% of it. Each one reports an unknown payment, then says it was the customer’s own after all. Afterwards the filter misses most real fraud reports about that shop, while its overall accuracy barely moves. 
 
@@ -53,7 +53,7 @@ Full results, with what we got wrong · The plan, written first
 Study E22 · Stolen models 
 ## Can an owner prove that someone copied a model? 
 
-Code and data public Repeats monthly 
+Code and data public Repeats weekly 
 
 One known kind of proof asks a suspect model the questions on which the owner’s model stands out. We built a simple version and tried it on loan screens that we trained on real public loan records from two states. Once an honest rival can use the same public records, the proof cannot tell it from a thief. 
 
@@ -74,7 +74,7 @@ Full results, with what we got wrong · The plan, written first
 Study E23 · Same name, different model 
 ## Do popular downloadable models change while keeping their name? 
 
-Code and data public Repeats monthly 
+Code and data public Repeats weekly 
 
 We read the 2026 edit history of the 400 most downloaded text models and picture-and-text models on Hugging Face, and counted edits that can change how a model behaves. It happens less than we expected. The risky time is the first week. 
 
@@ -95,7 +95,7 @@ Full results, with what we got wrong · The plan, written first
 Study E27 · Real wallet operations 
 ## Can an approval screen put a real wallet operation in plain words? 
 
-Code and data public Repeats monthly 
+Code and data public Repeats weekly 
 
 We read 4,753 real smart-wallet operations from random blocks of December 2026 and tried to state each one in plain words, using published standards only. When a token payment can be shown in full, the words are nearly always exact on Base. On Ethereum more tokens usually leave than the payment says. 
 

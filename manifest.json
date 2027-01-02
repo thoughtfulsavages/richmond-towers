@@ -11,11 +11,11 @@
     },
     {
       "path": "about.md",
-      "sha256": "7c7051be36195e0bd24bc360fe83f6fde2318318c6258781761a51f074ca902e"
+      "sha256": "2e9ba366849fe407a929eeb000e121111ac7acddada4321ebf0a57b524ad092a"
     },
     {
       "path": "about.pdf",
-      "sha256": "dcfe6a248fdf15f180ddf511024ea61117facf7956bfab81bf778cfd32f7c2af"
+      "sha256": "7236228fa40528cb7488aba8b01935d6897e4c91388c3249a13e56f999790078"
     },
     {
       "path": "assets/apple-touch-icon.png",
@@ -83,23 +83,23 @@
     },
     {
       "path": "findings.html",
-      "sha256": "2cba8ab1a67a80f2d7e3a943c7277b12d93f62b8a575d07d3def9001487501eb"
+      "sha256": "c63de75849c9b62b1ac904b347abd782def032270169596e8a37d01db73192c3"
     },
     {
       "path": "findings.json",
-      "sha256": "9027da80a509cbb2e1b542a6c8054d14a4c858557a5d9118562a5a10eadc1364"
+      "sha256": "ebff70575eea2fc437d5854e6d914a3167aba30dfd2d022595f38c16864a1dc1"
     },
     {
       "path": "findings.md",
-      "sha256": "84feb9ce8c8999ea233d4cda400f7112a318ce833773d678519780731f10aa3b"
+      "sha256": "1fe9a8b2b4aa9df4e4c30e286e21461ec36b50cb922e8ce74d14b351d07be4bf"
     },
     {
       "path": "index.html",
-      "sha256": "e6f6f280391fe96e7faec7b469f7947717f07b3ae20273ba0c98aa8c89ef3b59"
+      "sha256": "d5de459d1b2ba8bcdfce304f6ea4dcf8b63d5515ed48ddceea5810b2e6412cb0"
     },
     {
       "path": "index.md",
-      "sha256": "2b1bdead71db47a73022d3382f98382413b2660805e651bf953c1a43042db97e"
+      "sha256": "a8aaf2b9726cf693205b17e2a831dfb393e0d2e255c8ce8397a7dffc192b2101"
     },
     {
       "path": "journal.css",
@@ -107,7 +107,7 @@
     },
     {
       "path": "llms.txt",
-      "sha256": "002ecd159f990ac3692515e29ee94abed8666512acfac588e4c221ba32235583"
+      "sha256": "c00e43d13b939d68b0879caae3392dd35a5ce66ea36aa7ba3a684995767d2a8f"
     },
     {
       "path": "method.html",

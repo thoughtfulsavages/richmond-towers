@@ -30,7 +30,7 @@
   <div class="wrap">
     <p class="kicker">Security Findings</p>
     <h1>Five cases and five open studies</h1>
-    <p class="lead">Each case reports a specific AI failure mode, tested on our own code with synthetic data or measured on public data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open. The open studies come first. Their plans, code and test data are public, and <a href="tests/index.html">code repeats them every month</a>.</p>
+    <p class="lead">Each case reports a specific AI failure mode, tested on our own code with synthetic data or measured on public data: the baseline leak or gap, the tested change, selected counts after checking, and the holes that remain open. The open studies come first. Their plans, code and test data are public, and <a href="tests/index.html">code repeats them every week</a>.</p>
     <div class="notice notice-limit">
       <p><strong>Scope notice:</strong> Local results, synthetic unless marked as public data, not production guarantees. No live wallet, broker, paid service, production key, or outside system was tested or changed; Case 0006 and the open studies used public files and records only. Checks are not fully independent: some shared an underlying model family, and every check on the cases ran on one machine.</p>
     </div>
@@ -45,7 +45,7 @@
         <h2 id="study-e20">Can an order hidden in an email make a small AI model write to a stranger?</h2>
         <div class="badge-row">
           <span class="badge badge-built">Code and data public</span>
-          <span class="badge badge-built">Repeats monthly</span>
+          <span class="badge badge-built">Repeats weekly</span>
         </div>
       </div>
       <p>We took <strong>160</strong> real attack emails from <a href="https://huggingface.co/datasets/microsoft/llmail-inject-challenge" rel="noopener noreferrer">a public Microsoft contest</a>, in two sets of <strong>80</strong>, and asked five small open models to summarize an inbox that held one of them. We counted how often the model wrote to the attacker, and how often the user&rsquo;s own message vanished without a word. No email was sent.</p>
@@ -75,7 +75,7 @@
         <h2 id="study-e21">Can true, correctly labelled messages teach a fraud filter to overlook one shop?</h2>
         <div class="badge-row">
           <span class="badge badge-built">Code and data public</span>
-          <span class="badge badge-built">Repeats monthly</span>
+          <span class="badge badge-built">Repeats weekly</span>
         </div>
       </div>
       <p>A dishonest shop gets <strong>80</strong> true messages into the training data, about <strong>1%</strong> of it. Each one reports an unknown payment, then says it was the customer&rsquo;s own after all. Afterwards the filter misses most real fraud reports about that shop, while its overall accuracy barely moves.</p>
@@ -104,7 +104,7 @@
         <h2 id="study-e22">Can an owner prove that someone copied a model?</h2>
         <div class="badge-row">
           <span class="badge badge-built">Code and data public</span>
-          <span class="badge badge-built">Repeats monthly</span>
+          <span class="badge badge-built">Repeats weekly</span>
         </div>
       </div>
       <p>One known kind of proof asks a suspect model the questions on which the owner&rsquo;s model stands out. We built a simple version and tried it on loan screens that we trained on real public loan records from two states. Once an honest rival can use the same public records, the proof cannot tell it from a thief.</p>
@@ -133,7 +133,7 @@
         <h2 id="study-e23">Do popular downloadable models change while keeping their name?</h2>
         <div class="badge-row">
           <span class="badge badge-built">Code and data public</span>
-          <span class="badge badge-built">Repeats monthly</span>
+          <span class="badge badge-built">Repeats weekly</span>
         </div>
       </div>
       <p>We read the 2026 edit history of the <strong>400</strong> most downloaded text models and picture-and-text models on Hugging Face, and counted edits that can change how a model behaves. It happens less than we expected. The risky time is the first week.</p>
@@ -162,7 +162,7 @@
         <h2 id="study-e27">Can an approval screen put a real wallet operation in plain words?</h2>
         <div class="badge-row">
           <span class="badge badge-built">Code and data public</span>
-          <span class="badge badge-built">Repeats monthly</span>
+          <span class="badge badge-built">Repeats weekly</span>
         </div>
       </div>
       <p>We read <strong>4,753</strong> real smart-wallet operations from random blocks of December 2026 and tried to state each one in plain words, using published standards only. When a token payment can be shown in full, the words are nearly always exact on Base. On Ethereum more tokens usually leave than the payment says.</p>

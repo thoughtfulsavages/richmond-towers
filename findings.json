@@ -60,6 +60,6 @@
       "results": "https://github.com/thoughtfulsavages/richmond-towers-lab/blob/main/studies/E27-real-wallet-envelopes/RESULTS.md"
     }
   ],
-  "monthly_numbers": "https://towers.jqfreeman.com/tests/index.json",
+  "weekly_numbers": "https://towers.jqfreeman.com/tests/index.json",
   "text": "https://towers.jqfreeman.com/findings.md"
 }

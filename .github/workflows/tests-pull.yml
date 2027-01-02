@@ -1,6 +1,6 @@
-name: Monthly tests page
+name: Weekly tests page
 # Installed in the richmond-towers repo as .github/workflows/tests-pull.yml. Takes numbers only; the page is built here.
-# To stop it: Actions > Monthly tests page > ... > Disable workflow.
+# To stop it: Actions > Weekly tests page > ... > Disable workflow.
 on:
   schedule:
     - cron: '27 */6 * * *'
@@ -36,6 +36,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local credential.helper '!gh auth git-credential'
-          git commit -q -m "Update the monthly tests page"
+          git commit -q -m "Update the weekly tests page"
           timeout 30 git push -q origin HEAD:refs/heads/main
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status

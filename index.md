@@ -26,7 +26,7 @@ New in January 2027
 
 ## Five open studies that anyone can rerun 
 
-Tricking a model with text, poisoned training data, stolen models, models that change under the same name, and real wallet operations. Code repeats them every month and posts the numbers, good or bad. 
+Tricking a model with text, poisoned training data, stolen models, models that change under the same name, and real wallet operations. Code repeats them every week and posts the numbers, good or bad. 
 
 39% and 44% 
 
@@ -94,4 +94,4 @@ Explore
 
 ## More to read 
 
-About Richmond Towers What we look at, what we have found, and how our research differs from other AI security work. Five pages. Read the PDF → Security Findings Five cases and five open studies, with counts, observed gaps, and open limits. Read findings → El Gallo Papers Research records prepared for El Gallo, our research paper, with counts and limits. Read papers → Journal Short notes written by code when public security records change, and what to do about each one if you build or run AI. Read the journal → Monthly Tests Five studies that repeat on the 2nd of each month. Code runs them and posts the numbers. No AI takes part. See the numbers → Open Lab The plans, code and test data behind the open studies, for anyone who wants to check or repeat them. Open on GitHub →
+About Richmond Towers What we look at, what we have found, and how our research differs from other AI security work. Five pages. Read the PDF → Security Findings Five cases and five open studies, with counts, observed gaps, and open limits. Read findings → El Gallo Papers Research records prepared for El Gallo, our research paper, with counts and limits. Read papers → Journal Short notes written by code when public security records change, and what to do about each one if you build or run AI. Read the journal → Weekly Tests Five studies that repeat every Monday. Code runs them and posts the numbers. No AI takes part. See the numbers → Open Lab The plans, code and test data behind the open studies, for anyone who wants to check or repeat them. Open on GitHub →

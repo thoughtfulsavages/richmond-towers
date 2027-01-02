@@ -53,7 +53,7 @@ A fingerprint is a short code worked out from a text. If the text changes, so do
 
 ## Five open studies, January 2027
 
-Each plan was written and locked before the main run. The plans, code and test data are public, so anyone can run them again. Code repeats them every month, with no AI, and posts the numbers whether they are good or bad. A second agent in our lab rebuilt part of E22. The other four have had no separate rebuild.
+Each plan was written and locked before the main run. The plans, code and test data are public, so anyone can run them again. Code repeats them every week, with no AI, and posts the numbers whether they are good or bad. A second agent in our lab rebuilt part of E22. The other four have had no separate rebuild.
 
 | Study | Question | What we measured | Keep in mind |
 | --- | --- | --- | --- |
@@ -116,7 +116,7 @@ Each case lists the holes we did not close, and our mistakes stay in the record.
 ## Check our work
 
 - [Findings, with every open hole](https://towers.jqfreeman.com/findings.html)
-- [Monthly tests](https://towers.jqfreeman.com/tests/)
+- [Weekly tests](https://towers.jqfreeman.com/tests/)
 - [How we measure](https://towers.jqfreeman.com/method.html)
 - [The journal](https://towers.jqfreeman.com/journal/)
 - [Copies for AI to read](https://towers.jqfreeman.com/llms.txt)
